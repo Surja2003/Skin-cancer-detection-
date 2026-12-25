@@ -1,0 +1,6 @@
+node_modules/
+
+# Lists of real businesses. Never commit these, above all not to a public repository.
+*.csv
+*.parquet
+__pycache__/

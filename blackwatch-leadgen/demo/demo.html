@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample by BlackWatch Technologies</title>
+<!-- Samples carry other businesses' names, so they must never show up in search results. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A sample made for your business by BlackWatch Technologies.">
+<meta property="og:title" content="A sample made for your business">
+<meta property="og:description" content="Open it on your phone and try it. Made by BlackWatch Technologies.">
+<!--
+  One page, every lead. The link carries the business details:
+    demo.html?n=Hotel+Sea+View&k=hotel&c=Puri&p=919800000000&r=AB12CD
+      n name   k kind (see KINDS)   c city   p phone   r reference
+      t brand colour from their own site, e.g. 0b5d66   o country code (default IN)
+      v opening view: site | billing | school
+  Everything from the link is treated as text, never as markup.
+-->
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;padding-bottom:76px}
+:root{--brand:#0b5d66;--on:#fff;--deep:#083d44;--tint:#e8f2f3;--ink:#17212b;--soft:#55616d;--line:#dfe5ea;--accent:#f26b4e;
+  --display:system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif;--bw:#6d4aec;--night:#1a1726}
+button,.btn{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--bw);outline-offset:2px}
+h1,h2,h3,p{margin:0;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw,700);line-height:1.06;text-wrap:balance}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+
+/* BlackWatch frame: always says this is a sample and who made it */
+.frame{position:sticky;top:0;z-index:30;background:var(--night);color:#fff;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+.frame .wrap{display:flex;align-items:center;gap:14px;min-height:52px}
+.mark{flex:none;width:28px;height:28px;border-radius:9px;background:var(--bw);display:grid;place-items:center}
+.for{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;background:#332d4d;padding:4px;border-radius:999px;flex:none}
+.tabs button{border:0;background:none;color:#fff;padding:9px 14px;min-height:36px;border-radius:999px;font-weight:600}
+.tabs button[aria-selected=true]{background:#fff;color:var(--night)}
+.cta{position:fixed;inset:auto 0 0;z-index:30;background:var(--night);color:#fff;font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.cta a{flex:none;background:var(--bw);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px}
+.cta a:hover{background:#5b39d8}
+
+/* Sample website */
+.hero{position:relative;overflow:hidden;min-height:min(820px,calc(100svh - 120px));color:var(--hero-ink,#fff);background:var(--sky)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-block:26px 78vw} /* leaves room for the drawing under long names */
+.brandline{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
+.brandline span{font-family:var(--display);font-weight:var(--dw,700);font-size:19px;line-height:1.15}
+.brandline nav{display:none;gap:26px;font-weight:600;font-size:15px}
+.brandline nav a{color:inherit;text-decoration:none;opacity:.92}
+.hero h1{font-size:clamp(33px,8.6vw,62px);margin-top:clamp(26px,5vh,64px);max-width:12.5em}
+.hero p{font-size:clamp(16px,2.3vw,19px);margin-top:14px;max-width:31em;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:var(--r,12px);border:2px solid transparent;background:var(--btn,var(--brand));color:var(--btn-ink,var(--on));font-weight:700;text-decoration:none}
+.btn.ghost{background:var(--ghost,#0000);border-color:currentColor;color:inherit}
+.btn:hover{filter:brightness(1.08)}
+section.band{padding-block:clamp(44px,7vw,84px)}
+section h2{font-size:clamp(28px,5vw,44px)}
+.lead{color:var(--soft);margin-top:10px;max-width:38em;font-size:17px}
+.ask{display:grid;gap:28px;margin-top:28px}
+.group+.group{margin-top:22px}
+.group>b{display:block;margin-bottom:10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:10px 16px;border-radius:var(--r,12px);border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.chips button[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.step{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:var(--r,12px);background:#fff}
+.step button{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:700;color:var(--brand)}
+.step output{min-width:1.6em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.items li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.items b{display:block;font-weight:600;line-height:1.3}
+.items small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.phone{align-self:start;background:var(--deep);color:#fff;border-radius:22px;padding:18px}
+.phone>p{font-size:15px;font-weight:600;margin-bottom:12px}
+.bubble{background:#fff;color:#17212b;border-radius:4px 16px 16px 16px;padding:14px 16px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-line;overflow-wrap:anywhere;min-height:120px}
+.phone .btn{width:100%;margin-top:12px;background:#fff;color:var(--deep)}
+.find{background:var(--tint)}
+.facts{display:grid;gap:22px;margin-top:26px}
+.facts div b{display:block;font-size:15px;color:var(--soft);font-weight:600}
+.facts div span{font-size:clamp(19px,2.6vw,24px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--soft)}
+footer{background:var(--deep);color:#fff;padding-block:30px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);z-index:40;background:#17212b;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:14px 18px;border-radius:14px;width:max-content;max-width:min(440px,calc(100vw - 32px));opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Billing and school software */
+.app{background:#eef1f5;min-height:calc(100svh - 120px);padding-block:22px 40px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.app h1{font-family:inherit;font-weight:750;font-size:clamp(22px,4.4vw,32px)}
+.app .lead{margin-top:6px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.kpis div{background:#fff;padding:12px 14px}
+.kpis b{display:block;font-size:clamp(17px,4.4vw,26px);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpis span{font-size:14px;color:var(--soft);line-height:1.3;display:block}
+.till{display:grid;gap:18px;margin-top:18px}
+.goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.goods button{text-align:left;border:0;border-radius:14px;background:#fff;padding:14px;min-height:92px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 1px 0 #d5dbe2}
+.goods button:active{transform:translateY(1px)}
+.goods b{font-weight:650;line-height:1.25}
+.goods span{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.low{color:#b3261e;font-weight:650}
+.bill{background:#fff;border-radius:4px;padding:20px 18px 22px;align-self:start;font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;box-shadow:0 10px 30px -14px #17212b66}
+.bill h2{font:750 19px/1.2 system-ui,sans-serif;text-align:center}
+.bill .c{text-align:center}
+.bill hr{border:0;border-top:1px dashed #97a1ab;margin:10px 0}
+.bill table,.sheet table{width:100%;border-collapse:collapse}
+.bill td{padding:3px 0;vertical-align:top}
+.bill td:last-child,.bill td:nth-child(2){text-align:right;white-space:nowrap;padding-left:8px}
+.bill .total td{font-weight:800;font-size:18px;padding-top:6px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;font-family:system-ui,sans-serif}
+.pay button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:650;color:var(--ink)}
+.pay button[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.bill .btn{width:100%;margin-top:10px;font-family:system-ui,sans-serif;background:var(--brand);color:#fff}
+.bill .btn:disabled{opacity:.45;cursor:default}
+.empty{font-family:system-ui,sans-serif;color:var(--soft);padding:22px 0;text-align:center}
+.sheet{background:#fff;border-radius:14px;padding:18px}
+.sheet h2{font:750 19px/1.25 system-ui,sans-serif;margin-bottom:6px}
+.sheet li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.sheet ul{list-style:none;margin:12px 0 0;padding:0}
+.sheet li button{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:650;color:var(--ink);flex:none}
+.sheet li button[aria-pressed=false]{border-color:#e0a19c;background:#fdeceb;color:#8c1d18}
+.sheet .bubble{background:var(--tint);margin-top:14px;min-height:0}
+.sheet td,.sheet th{padding:8px 0;border-top:1px solid var(--line);text-align:left;font-weight:500}
+.sheet td:not(:first-child),.sheet th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+
+@media(min-width:520px){.hero .wrap{padding-bottom:450px}}
+@media(min-width:760px){
+  .brandline nav{display:flex}
+  .goods{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:900px){
+  .hero .wrap{padding-bottom:0}
+  .hero h1{max-width:9.5em}
+  .hero p{max-width:25em}
+  .ask{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .till{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}
+  .desk{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .frame .for{display:none}.tabs{flex:1}.tabs button{flex:1}
+  .frame.solo .for{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="frame" id="frame">
+  <div class="wrap">
+    <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.3 6.1 6.2 2.3-6.2 2.3-2.3 6.3-2.3-6.3-6.2-2.3 6.2-2.3z"/></svg></span>
+    <span class="for" id="for"></span>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Samples" hidden></div>
+  </div>
+</header>
+<main id="view"></main>
+<aside class="cta">
+  <div class="wrap">
+    <span>Sample by BlackWatch. Not the official website.</span>
+    <a id="talk" target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:24px">Please turn on JavaScript to see the sample, or write to technologiesblackwatch@gmail.com.</p></noscript>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- What the link says about the business ---------- */
+const q = new URLSearchParams(location.search);
+const clean = (k, max) => (q.get(k) || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const city = clean('c', 40);
+const phone = clean('p', 20).replace(/[^\d]/g, '');
+const ref = clean('r', 12).replace(/[^\w-]/g, '');
+const country = /^[A-Z]{2}$/.test(clean('o', 2).toUpperCase()) ? clean('o', 2).toUpperCase() : 'IN';
+const india = country === 'IN';
+const money = n => (india ? '₹' : country === 'GB' ? '£' : '$') + n.toLocaleString(india ? 'en-IN' : 'en-US');
+const inCity = city ? ' in ' + city : '';
+const BW = {wa: '918918368960'};
+/* Few shops in these countries use WhatsApp, so their sample speaks of text messages. */
+const local = s => ['US', 'AU', 'NZ'].includes(country) ? s.replace(/ on (your )?WhatsApp/g, ' by text message') : s;
+
+/* ---------- Colour helpers ---------- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = h => { const [r, g, b] = rgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+/* White text has to stay readable on whatever colour a business uses. */
+const readable = h => { let c = h, n = 0; while (1.05 / (lum(c) + .05) < 4.6 && n++ < 20) c = mix(c, '#000000', .1); return c; };
+
+/* ---------- Drawing helpers: every scene stands on y = 620 around x = 600 ---------- */
+const R = (x, y, w, h, f, r = 0, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${a}/>`;
+const P = (d, f, a = '') => `<path d="${d}" fill="${f}" ${a}/>`;
+const C = (x, y, r, f, a = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`;
+const L = (d, s, w, a = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${a}/>`;
+const times = (n, f) => Array.from({length: n}, (_, i) => f(i)).join('');
+const sky = (a, b, c) => `<defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="620"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>${R(-1200, -1600, 3600, 2300, 'url(#sky)')}`;
+const ground = (f, edge) => R(-1200, 620, 3600, 400, f) + (edge ? R(-1200, 620, 3600, 12, edge) : '');
+const tree = (x, y, s, f, dark) => `<g transform="translate(${x} ${y}) scale(${s})">${R(-6, -70, 12, 74, '#6b4a35', 4)}${P('M0-190c44 0 70 30 66 66 22 16 14 58-22 58H-44c-36 0-44-42-22-58-4-36 22-66 66-66z', f)}${P('M10-190c40 3 60 32 56 66 22 16 14 58-22 58H8c46-20 44-86 2-124z', dark)}</g>`;
+const palm = (x, s, f, d) => `<g transform="translate(${x} 624) scale(${s})">${L('M0 0C-6-90 8-170 26-236', '#5a4632', 15)}${['M26-236C-20-292-84-288-112-240-70-262-22-256 26-236', 'M26-236C60-300 128-300 158-252 116-268 66-260 26-236', 'M26-236C-30-256-86-222-96-172-62-214-20-228 26-236', 'M26-236C84-256 140-220 148-168 116-212 70-228 26-236', 'M26-236C6-206-10-172-8-134 4-176 14-206 26-236', 'M26-236C50-208 66-176 64-138 52-178 40-206 26-236'].map((p, i) => P(p, i % 2 ? d : f)).join('')}</g>`;
+const cloud = (x, y, s, f = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})">${P('M0 0c-34 0-40-44-6-48 4-38 60-44 74-10 36-12 64 20 48 44 6 8 0 14-10 14z', f)}</g>`;
+/* The business name on the sign: sized to fit once the font is known. */
+const sign = (x, y, w, h, f, caps) => `<g class="sign" data-x="${x}" data-y="${y}" data-w="${w}" data-h="${h}" data-caps="${caps ? 1 : ''}" fill="${f}"></g>`;
+let seed = 7;
+const dice = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const GOODS = {
+  bottles: x => times(4, i => R(x + 8 + i * 25, 18 + (i % 2) * 8, 17, 44 - (i % 2) * 8, ['#fff', 'var(--accent)', '#cfe5dc', '#f4d58d'][i], 4) + R(x + 12 + i * 25, 11 + (i % 2) * 8, 9, 8, '#53616b', 2)),
+  boxes: x => R(x + 8, 24, 42, 38, '#fff', 3) + R(x + 8, 36, 42, 9, 'var(--accent)') + R(x + 56, 12, 44, 50, '#dbe6ef', 3) + R(x + 62, 20, 32, 20, '#39495a', 2),
+  cans: x => R(x + 8, 22, 38, 40, '#dfe5ea', 4) + R(x + 8, 32, 38, 18, 'var(--accent)') + R(x + 56, 14, 44, 48, '#f7f9fb', 4) + R(x + 56, 26, 44, 20, '#3f7cac'),
+  jars: x => times(3, i => R(x + 6 + i * 34, 22, 28, 40, ['#f3c969', '#b5543c', '#8aa36b'][i], 5) + R(x + 9 + i * 34, 15, 22, 8, '#53616b', 2)),
+  clothes: x => L(`M${x + 2} 10h104`, '#53616b', 4) + ['#fff', 'var(--accent)', '#f4d58d'].map((f, i) => P(`M${x + 12 + i * 34} 12l-9 12 8 6v32h20V30l8-6-9-12c-5 6-13 6-18 0z`, f)).join(''),
+  sofa: x => R(x + 10, 26, 88, 24, 'var(--accent)', 9) + R(x + 4, 38, 100, 18, '#fff', 8) + R(x + 12, 56, 8, 7, '#53616b') + R(x + 88, 56, 8, 7, '#53616b'),
+};
+
+const ART = {
+  hotel(b) {
+    seed = 7;
+    const win = (x, y) => { const lit = dice() > .36; return R(x - 4, y - 4, 58, 72, '#dcc9b6', 5) + R(x, y, 50, 64, lit ? '#ffd98a' : '#5c7c90', 3) + (lit ? R(x, y, 12, 64, '#f3b96a', 3) + R(x + 38, y, 12, 64, '#f3b96a', 3) : '') + R(x - 7, y + 64, 64, 7, '#cdb8a3', 2); };
+    return sky('#1f4068', '#5f7fae', '#ffc7a1') + P('M868 58a34 34 0 1 0 26 48 28 28 0 1 1-26-48z', '#fff3d9')
+      + P('M-1200 520C-900 380-700 470-420 420S60 330 330 430s520-20 760-60 640 60 1310 40v240H-1200z', '#8c9dc0') + P('M-1200 570c300-110 620-40 900-70s520-50 800 0 700-60 1000-30 500 40 900 20v160H-1200z', '#4d6a8c')
+      + ground('#233f47', '#2f525b') + P('M520 632h160l120 200H400z', '#3b626b')
+      + palm(262, 1.1, '#2d6a58', '#1f4f44') + palm(968, .94, '#2d6a58', '#1f4f44')
+      + R(330, 252, 540, 368, '#f8efe5') + P('M790 252h80v368h-80z', '#e6d6c6') + R(318, 240, 564, 18, '#d8c4b0', 3) + R(330, 508, 540, 10, '#d8c4b0')
+      + times(3, r => times(7, c => win(362 + c * 71, 274 + r * 0 + r * 80 > 440 ? 434 : 274 + r * 80)))
+      + R(352, 536, 130, 84, '#ffd98a', 4) + R(718, 536, 130, 84, '#ffd98a', 4) + times(3, i => R(352 + i * 43, 536, 5, 84, '#b48b57') + R(718 + i * 43, 536, 5, 84, '#b48b57'))
+      + R(538, 528, 124, 92, '#ffe9bd') + R(597, 528, 6, 92, '#8b6a45') + P('M506 506h188l22 28H484z', b) + R(484, 534, 232, 8, mix(b, '#000000', .3))
+      + R(410, 196, 10, 48, '#50463f') + R(780, 196, 10, 48, '#50463f') + R(356, 118, 488, 100, mix(b, '#000000', .22), 8) + R(364, 126, 472, 84, b, 5) + sign(600, 168, 440, 68, '#fff6e2');
+  },
+  restaurant(b) {
+    const d = mix(b, '#000000', .22);
+    return R(-1200, -1600, 3600, 2300, b) + times(9, i => R(-1200, 60 + i * 64, 3600, 3, d, 0, 'opacity=".5"')) + ground('#4a3a35', '#6a554d')
+      + L('M350 84Q600 176 850 84Q1100 176 1350 84', '#fff', 2, 'opacity=".55"') + times(21, i => { const u = (i % 10) / 10; return C(350 + i * 50, 90 + 184 * u * (1 - u), 7, '#ffe39a'); })
+      + R(296, 176, 608, 112, '#2b1d1a', 8) + R(306, 186, 588, 92, '#fff8ea', 5) + sign(600, 232, 556, 74, d)
+      + R(322, 364, 380, 206, '#2b1d1a', 6) + R(332, 374, 360, 186, '#ffcf7a', 3) + R(332, 500, 360, 60, '#8a4b2c') + times(3, i => L(`M${396 + i * 116} 374v44`, '#2b1d1a', 3) + P(`M${372 + i * 116} 438c0-28 48-28 48 0z`, d) + C(396 + i * 116, 440, 7, '#fff'))
+      + times(3, i => `<g transform="translate(${392 + i * 120} 500)">${P('M-40 0h80l-9-7h-62z', '#fff')}${P('M-26-7c0-26 52-26 52 0z', ['#d9542b', '#3f7d47', '#e6a02a'][i])}${L('M-9-34c-7-9 7-13 0-22M9-34c-7-9 7-13 0-22', '#fff', 3, 'opacity=".75"')}</g>`)
+      + R(510, 374, 5, 186, '#2b1d1a') + R(738, 372, 140, 248, '#2b1d1a', 5) + R(748, 382, 120, 238, '#3f6b4a') + R(764, 400, 88, 110, '#ffcf7a', 3) + C(850, 536, 6, '#f2c14e')
+      + times(10, i => P(`M${290 + i * 62} 296h62l${i > 4 ? 6 : -6} 58c-10 18-46 18-56 0z`, i % 2 ? '#fff8ea' : d))
+      + P('M236 620l20-118h64l20 118z', '#6a4330') + P('M246 606l16-92h52l16 92z', '#26302b') + L('M270 540h36M267 558h42M270 576h30', '#fff', 4, 'opacity=".85"')
+      + R(898, 566, 92, 54, '#8a4b2c', 5) + C(922, 550, 24, '#3f7d47') + C(954, 540, 28, '#4f9358') + C(976, 556, 20, '#3f7d47');
+  },
+  shop(b, k) {
+    const goods = GOODS[k.goods || 'boxes'], other = GOODS[k.goods === 'boxes' ? 'jars' : 'boxes'];
+    return sky('#8fcdeb', '#c5e6f4', '#f3f7ee') + cloud(520, 70, 1) + cloud(985, 130, .8)
+      + [[-640, 520, 260], [-370, 470, 240], [-120, 500, 220], [110, 440, 150], [950, 290, 210], [1170, 350, 240], [1420, 260, 220]].map(([x, y, w], i) => R(x, y, w, 620 - y, ['#c9dbe4', '#bdd2dd'][i % 2]) + times(Math.min(3, Math.floor((600 - y) / 62)), r => times(Math.floor(w / 62), c => R(x + 22 + c * 58, y + 26 + r * 62, 30, 36, '#e9f2f6', 2)))).join('')
+      + ground('#a9b3ba', '#d5dbdf') + R(270, 168, 660, 452, '#f2e6d3') + R(870, 168, 60, 452, '#e0d0b8')
+      + R(286, 330, 628, 290, '#3a2f2a') + R(300, 340, 600, 280, '#fbf1da')
+      + times(3, r => R(312, 432 + r * 74, 576, 9, '#a97c50') + times(5, c => `<g transform="translate(0 ${369 + r * 74})">${((r + c) % 3 ? goods : other)(322 + c * 113)}</g>`))
+      + R(256, 176, 688, 118, mix(b, '#000000', .28), 6) + R(266, 186, 668, 98, b, 4) + sign(600, 235, 630, 78, '#fff')
+      + times(12, i => P(`M${264 + i * 56} 296h56v44c0 20-56 20-56 0z`, i % 2 ? '#fff' : 'var(--accent)'))
+      + (k.cross ? R(944, 196, 14, 10, '#53616b') + R(958, 168, 66, 66, '#fff', 8) + R(984, 178, 14, 46, '#0a8f58') + R(968, 194, 46, 14, '#0a8f58') : '')
+      + R(410, 556, 380, 64, mix(b, '#000000', .12), 5) + R(398, 546, 404, 14, '#a97c50', 4) + R(690, 508, 64, 38, '#39495a', 4) + R(696, 514, 52, 26, '#9fd3e6', 2);
+  },
+  clinic(b, k) {
+    return sky('#a5dbe0', '#d6f0f0', '#ffffff') + cloud(500, 80, 1.1) + cloud(985, 150, .9)
+      + P('M-1200 560c400-80 700-20 1100-40s700-60 1200-10 800-10 1300 0v120H-1200z', '#b9dcc3') + ground('#7fb58d', '#98c7a4') + P('M530 632h140l130 200H400z', '#e8edf0')
+      + tree(236, 624, 1.5, '#5aa571', '#478c5d') + tree(984, 624, 1.25, '#5aa571', '#478c5d')
+      + R(300, 236, 600, 384, '#ffffff', 14) + P('M836 236h50a14 14 0 0 1 14 14v370h-64z', '#dfeaec') + R(300, 236, 600, 116, b, 14) + R(300, 330, 600, 22, b) + sign(600, 294, 430, 82, '#fff')
+      + C(346, 294, 0, '#fff') + times(2, s => times(2, c => R(330 + s * 356 + c * 94, 390, 80, 96, '#bfe3ea', 6) + P(`M${330 + s * 356 + c * 94} 486V430l80-40v96z`, '#d9f1f4')))
+      + times(2, s => R(330 + s * 356, 510, 174, 80, '#e9f4f5', 6) + times(3, i => R(346 + s * 356 + i * 50, 530, 38, 38, ['#fff', 'var(--accent)', '#fff'][i], 4)))
+      + R(528, 384, 144, 236, '#2d4f57', 8) + R(538, 394, 60, 226, '#cfeef2', 3) + R(602, 394, 60, 226, '#bfe3ea', 3) + R(590, 500, 5, 34, '#2d4f57') + R(605, 500, 5, 34, '#2d4f57')
+      + C(600, 214, 46, '#fff') + C(600, 214, 38, 'var(--accent)') + (k.tooth ? P('M600 236c-5-14-8-14-11 0-3 8-10 4-10-8 0-10-8-16-6-26 2-12 16-12 27-7 11-5 25-5 27 7 2 10-6 16-6 26 0 12-7 16-10 8-3-14-6-14-11 0z', '#fff') : R(593, 192, 14, 44, '#fff', 2) + R(578, 207, 44, 14, '#fff', 2))
+      + R(730, 594, 110, 10, '#a97c50', 3) + R(742, 604, 8, 18, '#53616b') + R(820, 604, 8, 18, '#53616b');
+  },
+  school(b) {
+    const w = '#f4f8fb';
+    return sky('#5fb0e6', '#a9d8f2', '#eef8ee') + cloud(470, 60, 1.05) + cloud(930, 100, 1) + C(1040, -40, 46, '#ffe08a')
+      + P('M-1200 540c400-60 800 0 1200-30s800-30 1200 0 700-20 1200 0v120H-1200z', '#a8d08d') + ground('#79b161', '#8fc277') + P('M524 632h152l130 200H394z', '#eddcb8')
+      + R(180, 330, 840, 290, '#c65f45') + R(180, 318, 840, 18, '#f1e2cc') + times(14, i => i > 4 && i < 9 ? '' : R(204 + i * 58, 366, 36, 62, w, 3) + R(204 + i * 58, 474, 36, 62, w, 3) + R(204 + i * 58, 395, 36, 4, '#7d9bb0') + R(204 + i * 58, 503, 36, 4, '#7d9bb0'))
+      + P('M470 250h260v370H470z', '#d66d50') + P('M452 254L600 158l148 96z', '#8e3d2b') + C(600, 220, 0, w) + C(600, 296, 34, '#f1e2cc') + C(600, 296, 27, '#fff') + L('M600 296v-17M600 296l12 8', '#3a2f2a', 4)
+      + R(596, 92, 7, 72, '#5b6670') + P('M603 94h64l-18 16 18 16h-64z', 'var(--accent)') + R(552, 520, 96, 100, '#5a2b20') + R(560, 528, 38, 92, '#7b3b2c') + R(602, 528, 38, 92, '#7b3b2c')
+      + tree(150, 624, 1.45, '#4f9a4e', '#3f8241') + tree(1056, 624, 1.5, '#4f9a4e', '#3f8241')
+      + R(300, 420, 30, 212, '#f1e2cc', 3) + R(870, 420, 30, 212, '#f1e2cc', 3) + C(315, 412, 15, b) + C(885, 412, 15, b) + R(288, 352, 624, 104, mix(b, '#000000', .25), 12) + R(297, 361, 606, 86, b, 8) + sign(600, 404, 570, 66, '#fff')
+      + times(9, i => i > 2 && i < 6 ? '' : R(342 + i * 60, 540, 6, 90, '#3a4a57', 3)) + R(330, 556, 190, 6, '#3a4a57') + R(680, 556, 190, 6, '#3a4a57');
+  },
+  salon(b) {
+    const d = mix(b, '#000000', .28), m = (x) => P(`M${x} 600V420a66 66 0 0 1 132 0v180z`, '#fff4f1') + P(`M${x + 12} 590V424a54 54 0 0 1 108 0v166z`, '#e9c7c9') + P(`M${x + 12} 590V500L${x + 120} 400v40L${x + 12} 548z`, '#f6dedd') + times(7, i => { const a = Math.PI * (1 + i / 6); return C(x + 66 + Math.cos(a) * 78, 420 + Math.sin(a) * 78, 7, '#ffe9b8'); }) + R(x + 36, 548, 60, 42, d, 14) + R(x + 60, 588, 12, 32, '#5f5560');
+    return R(-1200, -1600, 3600, 2300, b) + times(30, i => R(-1200 + i * 120, -1600, 3, 2220, d, 0, 'opacity=".35"')) + ground('#3f3440', '#5d4d5d')
+      + R(290, 178, 620, 120, d, 60) + R(300, 188, 600, 100, '#fff4f1', 50) + sign(600, 238, 500, 74, d)
+      + m(322) + m(746) + P('M520 620V430a80 80 0 0 1 160 0v190z', d) + P('M532 620V432a68 68 0 0 1 136 0v188z', '#f6dedd') + R(597, 366, 5, 254, d) + C(588, 520, 6, 'var(--accent)') + C(611, 520, 6, 'var(--accent)')
+      + times(2, i => `<g transform="translate(${232 + i * 736} 620)">${P('M-30-58h60l-9 58h-42z', '#fff4f1')}${['M0-58C-46-90-54-150-30-176-14-150-4-110 0-58', 'M0-58C46-90 54-150 30-176 14-150 4-110 0-58', 'M0-58C-10-120-6-170 0-206 6-170 10-120 0-58'].map((p, j) => P(p, ['#5d8f6d', '#4a7a5a', '#6fa37f'][j])).join('')}</g>`);
+  },
+  gym(b) {
+    const bell = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s})">${R(-22, -5, 44, 10, '#aeb7c1', 3)}${R(-44, -20, 15, 40, f, 5)}${R(-31, -15, 10, 30, f, 4)}${R(29, -20, 15, 40, f, 5)}${R(21, -15, 10, 30, f, 4)}</g>`;
+    return R(-1200, -1600, 3600, 2300, '#1d222b') + times(16, r => times(20, c => R(-1200 + c * 180 + (r % 2) * 90, -340 + r * 60, 172, 52, '#242a35', 2))) + ground('#12151b', '#333b48')
+      + times(3, i => P(`M${400 + i * 200} 128l-70 170h140z`, '#fff', 'opacity=".09"') + R(384 + i * 200, 116, 32, 16, '#5d6877', 4)) + R(280, 180, 640, 128, b, 4) + sign(600, 244, 600, 104, '#fff', true)
+      + R(280, 344, 440, 276, '#0e1116') + R(292, 356, 416, 264, '#ffd9b0') + P('M292 356h416L540 620H292z', '#ffe7cb') + times(3, i => R(388 + i * 104, 356, 6, 264, '#0e1116'))
+      + times(3, r => times(4, c => bell(348 + c * 101, 424 + r * 72, .78 + r * .1, (r + c) % 2 ? '#2b3340' : 'var(--accent)')) + R(300, 446 + r * 74, 400, 10, '#39424f', 3)) + R(306, 440, 9, 180, '#39424f') + R(685, 440, 9, 180, '#39424f')
+      + R(752, 344, 168, 276, '#0e1116') + R(764, 356, 70, 264, '#ffd9b0') + R(838, 356, 70, 264, '#ffe7cb') + R(824, 474, 6, 46, '#0e1116') + R(842, 474, 6, 46, '#0e1116')
+      + C(226, 580, 42, '#39424f') + C(226, 580, 30, 'var(--accent)') + C(226, 580, 9, '#12151b') + R(956, 572, 104, 48, '#39424f', 6) + R(966, 560, 84, 14, 'var(--accent)', 5);
+  },
+  factory(b) {
+    return sky('#6f9fc4', '#b7d2e4', '#f4efe4') + cloud(470, 60, 1.15) + cloud(1000, 110, .9) + P('M-1200 560c500-60 900-10 1300-40s900 0 1100-10 700 20 1200 0v120H-1200z', '#a9bfc9') + ground('#8d969d', '#c7cdd1')
+      + R(880, 190, 44, 200, '#b5bec6') + R(880, 214, 44, 22, 'var(--accent)') + R(940, 236, 36, 160, '#a5afb8') + R(940, 256, 36, 18, 'var(--accent)')
+      + times(6, i => P(`M${214 + i * 130} 372V286l130 86z`, '#8fa3b3') + P(`M${214 + i * 130} 372V286l40 26v60z`, '#d8ecf5')) + R(200, 368, 800, 252, '#e9edf0') + R(200, 368, 800, 14, '#c3ccd3') + times(40, i => R(204 + i * 20, 382, 2, 238, '#d8dee3'))
+      + R(236, 392, 728, 84, mix(b, '#000000', .2), 4) + R(242, 398, 716, 72, b, 2) + sign(600, 434, 680, 56, '#fff', true)
+      + times(2, i => R(250 + i * 540, 500, 170, 120, '#5e6b76') + times(6, r => R(250 + i * 540, 506 + r * 19, 170, 3, '#76848f')) + R(240 + i * 540, 494, 190, 9, 'var(--accent)'))
+      + `<g transform="translate(452 0)">${R(0, 508, 210, 92, '#fff', 5)}${R(0, 556, 210, 16, b)}${P('M214 600v-66h40l30 34v32z', b)}${P('M224 562v-20h26l17 20z', '#cfe6f2')}${R(0, 598, 286, 9, '#39424f')}${[44, 170, 246].map(x => C(x, 610, 19, '#262c33') + C(x, 610, 8, '#c5ccd4')).join('')}</g>`
+      + [[1010, 566], [1066, 566], [1038, 512]].map(([x, y]) => R(x, y, 52, 54, '#c08a52', 2) + R(x + 20, y, 12, 54, '#e0b684')).join('') + R(1002, 618, 128, 8, '#7a5a38');
+  },
+  van(b) {
+    const house = (x, w, h, f, roof) => R(x, 560 - h, w, h, f) + P(`M${x - 16} ${562 - h}l${w / 2 + 16}-70 ${w / 2 + 16} 70z`, roof) + R(x + w / 2 - 18, 500, 36, 60, '#7a5a48', 3) + R(x + 22, 590 - h, 34, 34, '#fff', 3) + R(x + w - 56, 590 - h, 34, 34, '#fff', 3);
+    return sky('#79c3e8', '#bfe4f3', '#fdf6e6') + cloud(500, 50, 1.1) + cloud(950, 120, .9) + P('M-1200 520c400-70 800-10 1200-40s900-20 1200 0 800-20 1200 0v120H-1200z', '#a9d6a0')
+      + house(-230, 200, 130, '#f6d9b8', '#b5604a') + house(20, 180, 150, '#dbe7f0', '#5d7f99') + house(250, 210, 170, '#fbeed3', '#c27b45') + house(520, 190, 140, '#e3ecd8', '#6f8f5a') + house(760, 210, 176, '#f7d5cb', '#a8503f') + house(1020, 190, 140, '#dbe7f0', '#5d7f99') + house(1260, 200, 150, '#fbeed3', '#c27b45')
+      + tree(226, 564, .8, '#5aa15c', '#4a8a4d') + tree(738, 564, .74, '#5aa15c', '#4a8a4d') + tree(1000, 564, .8, '#5aa15c', '#4a8a4d') + R(-1200, 556, 3600, 40, '#dfe3e6') + R(-1200, 592, 3600, 500, '#6d767e') + times(24, i => R(-1180 + i * 150, 690, 84, 8, '#fff', 0, 'opacity=".8"'))
+      + `<g>${P('M300 640c200 26 420 26 610 0v14H300z', '#4b5259')}${R(300, 372, 440, 250, '#fff', 20)}${P('M728 392h70c22 0 34 10 46 30l42 72c18 6 26 18 26 38v66c0 14-8 24-22 24H728z', '#fff')}${P('M752 416h44c12 0 20 5 27 17l33 57H752z', '#a9d8ea')}${P('M752 490l44-74h22l-42 74z', '#d3eef6')}${R(300, 548, 612, 36, b)}${R(300, 584, 612, 38, mix(b, '#000000', .3), 4)}${R(886, 540, 26, 22, '#ffe08a', 6)}${L('M746 392v226', '#cfd6dc', 4)}${R(764, 512, 30, 7, '#9aa5ae', 3)}${R(330, 356, 380, 9, '#7a868f', 3)}${times(7, i => R(346 + i * 54, 344, 7, 14, '#7a868f'))}${R(330, 340, 380, 7, '#7a868f', 3)}${[410, 806].map(x => C(x, 622, 48, '#262c33') + C(x, 622, 24, '#d5dbe0') + C(x, 622, 8, '#7a868f')).join('')}${sign(520, 460, 390, 140, b)}</g>`;
+  },
+};
+
+/* ---------- What each kind of business gets ---------- */
+const days = times => { const f = new Intl.DateTimeFormat('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); return Array.from({length: times}, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return f.format(d); }); };
+const slots = ['10:00 am', '11:30 am', '1:00 pm', '4:30 pm', '6:00 pm'];
+const pick = (id, label, options) => ({id, label, options});
+const count = (id, label, value, max) => ({id, label, value, max});
+const shopAsk = (title, lead, items) => ({title, lead, items, say: (s, list, total) => `New order${s.how === 'Deliver' ? ' (delivery)' : ' (pick-up)'}\n\n${list}\n\nTotal ${total}`, groups: [pick('how', 'How do you want it?', ['Pick up', 'Deliver'])]});
+const F = {
+  marcellus: ['Marcellus', 'Mulish', 400, 'Marcellus&family=Mulish:wght@400;600;700'],
+  baloo: ['Baloo 2', 'Hind', 800, 'Baloo+2:wght@700;800&family=Hind:wght@400;600;700'],
+  figtree: ['Figtree', 'Figtree', 800, 'Figtree:wght@400;600;700;800'],
+  zilla: ['Zilla Slab', 'Hind', 700, 'Zilla+Slab:wght@700&family=Hind:wght@400;600;700'],
+  bodoni: ['Bodoni Moda', 'Jost', 600, 'Bodoni+Moda:wght@600&family=Jost:wght@400;500;600;700'],
+  anton: ['Anton', 'Barlow', 400, 'Anton&family=Barlow:wght@400;600;700'],
+  saira: ['Saira Condensed', 'Saira', 700, 'Saira+Condensed:wght@700;800&family=Saira:wght@400;600;700'],
+  archivo: ['Archivo', 'Archivo', 800, 'Archivo:wght@400;600;700;800'],
+};
+const base = {
+  hotel: {art: 'hotel', font: 'marcellus', brand: '#0b5d66', accent: '#f26b4e', sky: '#1f4068', btn: '#fff', btnInk: '#12324a', word: 'Your Hotel', nav: ['Rooms', 'Find us'],
+    h: n => `Stay at ${n}`, p: () => `Rooms${inCity}. Book with us directly and pay no booking-site commission.`, go: 'Check rooms',
+    ask: {title: 'Choose your room', lead: 'Guests pick a room and a date. You confirm. Nothing goes through a booking site.', groups: [pick('room', 'Room', ['Standard', 'Deluxe', 'Family']), pick('day', 'Arriving', days(5)), count('nights', 'Nights', 2, 14), count('guests', 'Guests', 2, 12)],
+      say: s => `New booking request\n\n${s.room} room\nArriving ${s.day}, ${s.nights} night${s.nights > 1 ? 's' : ''}\n${s.guests} guest${s.guests > 1 ? 's' : ''}\n\nIs it available?`}, hours: 'Front desk open 24 hours'},
+  restaurant: {art: 'restaurant', font: 'baloo', brand: '#a8281f', accent: '#f2b134', sky: '#a8281f', btn: '#ffd166', btnInk: '#3a1410', word: 'Your Restaurant', nav: ['Menu', 'Find us'], billing: 1,
+    h: n => `Hungry? Order from ${n}`, p: () => `Dine in, take away or have it delivered${inCity}. Send your order in one tap.`, go: 'See the menu',
+    ask: {title: 'Build your order', lead: 'Your real dishes and prices go here. Orders reach you with no app commission.', groups: [pick('how', 'How do you want it?', ['Dine in', 'Take away', 'Deliver'])], items: india ? [['Veg thali', 180], ['Paneer butter masala', 240], ['Chicken biryani', 260], ['Masala dosa', 120], ['Butter naan', 45], ['Sweet lassi', 80]] : [['Soup of the day', 9], ['Garden salad', 12], ['Grilled fish', 24], ['Roast chicken', 22], ['Pasta of the day', 18], ['Chocolate tart', 9]],
+      say: (s, list, total) => `New order (${s.how.toLowerCase()})\n\n${list}\n\nTotal ${total}`}, hours: '11:00 am to 11:00 pm, every day'},
+  shop: {art: 'shop', font: 'baloo', brand: '#2346a8', accent: '#e8503a', sky: '#8fcdeb', heroInk: '#10243a', word: 'Your Shop', nav: ['Products', 'Find us'], billing: 1, goods: 'boxes',
+    h: n => `Order from ${n} on WhatsApp`, p: () => `See what is in stock, send your list, then pick it up or have it delivered${inCity}.`, go: 'See products', hours: '10:00 am to 9:00 pm, closed Tuesday'},
+  clinic: {art: 'clinic', font: 'figtree', brand: '#0e6f7c', accent: '#ef6a5b', sky: '#a5dbe0', heroInk: '#0d3239', word: 'Your Clinic', nav: ['Appointments', 'Find us'],
+    h: n => `Book a visit at ${n}`, p: () => `Pick a time that suits you${inCity ? ', right here' + inCity : ''}. We confirm it on WhatsApp.`, go: 'Pick a time',
+    ask: {title: 'Pick a time', lead: 'Patients choose from the times you open. No phone queue at the front desk.', groups: [pick('why', 'Reason for visit', ['Consultation', 'Follow-up', 'Health check', 'Test report']), pick('day', 'Day', days(5)), pick('time', 'Time', slots)],
+      say: s => `New appointment request\n\n${s.why}\n${s.day}, ${s.time}\n\nPlease confirm.`}, hours: '10:00 am to 8:00 pm, Monday to Saturday'},
+  school: {art: 'school', font: 'zilla', brand: '#1f4a9c', accent: '#ffc93c', sky: '#5fb0e6', heroInk: '#0c2340', word: 'Your School', nav: ['Admissions', 'Find us'], office: 1,
+    h: n => `Admissions at ${n}`, p: () => `Ask about classes, fees and transport${inCity}. We reply the same day.`, go: 'Ask about admission',
+    ask: {title: 'Ask about admission', lead: 'Parents ask at any hour. You get a complete enquiry instead of a missed call.', groups: [pick('cls', 'Class', ['Nursery', 'KG', 'Class 1 to 5', 'Class 6 to 10']), pick('about', 'I want to know about', ['Fees', 'Transport', 'Syllabus', 'Visiting the school'])],
+      say: s => `New admission enquiry\n\nFor ${s.cls}\nWants to know about: ${s.about.toLowerCase()}\n\nPlease call me back.`}, hours: 'Office open 8:00 am to 2:00 pm, Monday to Saturday'},
+  salon: {art: 'salon', font: 'bodoni', brand: '#6b2146', accent: '#e9a23b', sky: '#6b2146', btn: '#fff4f1', btnInk: '#4b1631', word: 'Your Salon', nav: ['Book', 'Find us'],
+    h: n => `Your chair at ${n} is waiting`, p: () => `Choose a service and a time${inCity}. Walk in when it is your turn.`, go: 'Book a time',
+    ask: {title: 'Book a time', lead: 'Clients book the slots you open, so the chair is never empty and nobody queues.', groups: [pick('svc', 'Service', ['Haircut', 'Hair colour', 'Facial', 'Party make-up']), pick('day', 'Day', days(5)), pick('time', 'Time', slots)], say: s => `New booking\n\n${s.svc}\n${s.day}, ${s.time}\n\nSee you then!`}, hours: '10:00 am to 8:00 pm, every day'},
+  gym: {art: 'gym', font: 'anton', brand: '#c8321e', accent: '#ff7a45', sky: '#1d222b', word: 'Your Gym', nav: ['Trial', 'Find us'],
+    h: n => `Train at ${n}`, p: () => `Book a trial session${inCity} and see if it fits before you join.`, go: 'Book a trial',
+    ask: {title: 'Book a trial', lead: 'New people pick a session and you get their request at once, while they are still keen.', groups: [pick('what', 'I want to try', ['Weights', 'Cardio', 'Yoga', 'Personal training']), pick('day', 'Day', days(5)), pick('time', 'Time', ['6:00 am', '7:30 am', '5:30 pm', '7:00 pm', '8:30 pm'])], say: s => `New trial request\n\n${s.what}\n${s.day}, ${s.time}\n\nWhat should I bring?`}, hours: '5:30 am to 10:00 pm, Monday to Saturday'},
+  factory: {art: 'factory', font: 'saira', brand: '#1c4a6e', accent: '#f0b400', sky: '#6f9fc4', heroInk: '#0b2135', word: 'Your Company', nav: ['Get a quote', 'Find us'],
+    h: n => `Get a quote from ${n}`, p: () => `Tell us the product and the quantity. We send the price and the delivery date.`, go: 'Ask for a quote',
+    ask: {title: 'Ask for a quote', lead: 'Buyers send a complete request, so you can quote without three phone calls.', groups: [pick('what', 'What do you need?', ['Standard product', 'Custom size', 'Spare parts', 'Repeat order']), pick('qty', 'Quantity', ['100', '500', '1,000', '5,000+']), pick('how', 'Delivery', ['We collect', 'Deliver to us'])], say: s => `New quote request\n\n${s.what}, ${s.qty} units\n${s.how}\n\nPlease send price and delivery date.`}, hours: '9:30 am to 6:30 pm, Monday to Saturday'},
+  service: {art: 'van', font: 'archivo', brand: '#0b6b5b', accent: '#f08a24', sky: '#79c3e8', heroInk: '#0d2b33', word: 'Your Company', nav: ['Book', 'Find us'],
+    h: n => `Call ${n} to your door`, p: () => `Tell us the job and when it suits you${inCity}. We confirm the visit on WhatsApp.`, go: 'Book a visit',
+    ask: {title: 'Book a visit', lead: 'Customers describe the job before you travel, so you arrive with the right tools.', groups: [pick('what', 'What do you need?', ['New work', 'Repair', 'Price estimate', 'Regular service']), pick('day', 'When?', days(4))], say: s => `New job request\n\n${s.what}\n${s.day}\n\nPlease confirm the time.`}, hours: '9:00 am to 7:00 pm, Monday to Saturday'},
+};
+const kind = (from, more) => ({...base[from], ...more});
+const KINDS = {
+  ...base,
+  pharmacy: kind('shop', {brand: '#0a6b45', accent: '#ef6a5b', goods: 'bottles', cross: 1, word: 'Your Pharmacy', h: n => `${n}: packed before you arrive`, p: () => `Send your list or prescription on WhatsApp${inCity}. We keep the order ready.`, hours: '8:00 am to 10:30 pm, every day',
+    items: india ? [['Paracetamol 650, strip', 32], ['ORS sachet', 22], ['Vitamin C, strip', 45], ['Crepe bandage', 120], ['Digital thermometer', 199], ['Hand wash', 99]] : [['Pain relief tablets', 6], ['Vitamin C', 9], ['Bandage', 5], ['Thermometer', 14], ['Hand wash', 4], ['Sunscreen', 12]]}),
+  hardware: kind('shop', {brand: '#b8431a', accent: '#2f6f9f', goods: 'cans', word: 'Your Hardware Store', h: n => `Get your material list priced by ${n}`, p: () => `Send the list. We confirm stock and rate, then deliver${inCity}.`,
+    items: india ? [['Cement, 50 kg bag', 370], ['TMT bar 12 mm', 640], ['Wall putty, 20 kg', 780], ['PVC pipe, 1 inch', 210], ['Exterior paint, 4 L', 1650], ['Door hinges, pair', 140]] : [['Cement bag', 14], ['Wall paint', 38], ['PVC pipe', 9], ['Door hinges, pair', 7], ['Screw box', 11], ['Work gloves', 8]]}),
+  grocery: kind('shop', {brand: '#2c7a3f', accent: '#f0a020', goods: 'jars', word: 'Your Store', h: n => `Send your grocery list to ${n}`, items: india ? [['Atta, 5 kg', 245], ['Basmati rice, 5 kg', 620], ['Mustard oil, 1 L', 185], ['Toor dal, 1 kg', 160], ['Tea, 500 g', 270], ['Biscuits', 30]] : [['Bread', 4], ['Milk', 3], ['Eggs, dozen', 6], ['Rice', 8], ['Olive oil', 12], ['Coffee', 11]]}),
+  fashion: kind('shop', {brand: '#8a1f4d', accent: '#f0b03a', goods: 'clothes', word: 'Your Boutique', h: n => `New at ${n}`, p: () => `See what has come in and reserve your size${inCity} before you visit.`, items: india ? [['Cotton shirt', 899], ['Kurta set', 1499], ['Handloom saree', 2199], ['Denim jeans', 1299], ['Kids wear', 599], ['Dupatta', 349]] : [['Linen shirt', 49], ['Summer dress', 79], ['Denim jeans', 69], ['Knit jumper', 59], ['Kids wear', 29], ['Scarf', 19]]}),
+  electronics: kind('shop', {brand: '#233a8e', accent: '#ef6a35', word: 'Your Store', h: n => `Ask ${n} for today's price`, items: india ? [['LED TV 43 inch', 24990], ['Mixer grinder', 3290], ['Ceiling fan', 2150], ['Bluetooth speaker', 1499], ['Phone charger', 599], ['Power bank', 1299]] : [['LED TV 43 inch', 299], ['Blender', 59], ['Desk fan', 39], ['Bluetooth speaker', 45], ['Phone charger', 19], ['Power bank', 35]]}),
+  furniture: kind('shop', {brand: '#5c4632', accent: '#3b8c86', goods: 'sofa', word: 'Your Furniture Store', h: n => `Furnish your home with ${n}`, p: () => `See the pieces, ask for your size, and have it delivered${inCity}.`, items: india ? [['Sofa, 3 seater', 24500], ['Bed, queen', 28900], ['Dining set, 4 chairs', 21500], ['Study table', 6900], ['Wardrobe', 18900], ['Mattress', 9900]] : [['Sofa, 3 seater', 690], ['Bed, queen', 540], ['Dining set', 480], ['Desk', 190], ['Wardrobe', 420], ['Mattress', 310]]}),
+  dental: kind('clinic', {tooth: 1, word: 'Your Dental Clinic', ask: {...base.clinic.ask, groups: [pick('why', 'Reason for visit', ['Tooth pain', 'Cleaning', 'Braces advice', 'Follow-up']), ...base.clinic.ask.groups.slice(1)]}}),
+  coaching: kind('school', {brand: '#8a2f1d', accent: '#ffc93c', word: 'Your Institute', nav: ['Courses', 'Find us'], h: n => `Learn at ${n}`, p: () => `Pick a course and a batch${inCity}. Sit in on a class before you join.`, go: 'Pick a course', hours: '7:00 am to 9:00 pm, Monday to Saturday',
+    ask: {title: 'Pick a course', lead: 'Students choose a course and a batch. You get a complete enquiry to follow up.', groups: [pick('what', 'Course', ['Computer basics', 'Spoken English', 'Maths and science', 'Exam preparation']), pick('time', 'Batch', ['Morning', 'Afternoon', 'Evening'])], say: s => `New course enquiry\n\n${s.what}, ${s.time.toLowerCase()} batch\n\nWhat are the fees?`}}),
+  auto: kind('service', {brand: '#a3271f', word: 'Your Workshop', h: n => `${n} will sort your car`, p: () => `Tell us the problem and pick a day${inCity}. We confirm on WhatsApp.`, ask: {...base.service.ask, lead: 'Customers tell you the problem before they come, so you can plan parts and time.', groups: [pick('what', 'What do you need?', ['Service', 'Repair', 'Denting and painting', 'Tyres and battery']), pick('day', 'When?', days(4))]}}),
+  travel: kind('service', {brand: '#0d5c8c', word: 'Your Travel Company', nav: ['Plan', 'Find us'], h: n => `Plan your trip with ${n}`, p: () => `Tell us where and when. We send a plan and a price.`, go: 'Plan a trip', ask: {title: 'Plan a trip', lead: 'Travellers tell you what they want, so your first reply can already be a plan.', groups: [pick('what', 'What do you need?', ['Tour package', 'Hotel', 'Flight', 'Car with driver']), count('people', 'People', 2, 30), count('nights', 'Nights', 3, 20)], say: s => `New trip enquiry\n\n${s.what}\n${s.people} people, ${s.nights} nights\n\nPlease send a plan and price.`}}),
+  events: kind('service', {brand: '#7a2168', word: 'Your Event Company', nav: ['Plan', 'Find us'], h: n => `Your event, handled by ${n}`, p: () => `Tell us the occasion and the number of guests${inCity}. We send a quote.`, go: 'Plan an event', ask: {title: 'Plan an event', lead: 'Families and companies send the details, so you can quote the same day.', groups: [pick('what', 'Occasion', ['Wedding', 'Birthday', 'Company event', 'Other']), pick('size', 'Guests', ['Under 50', '50 to 200', '200 to 500', '500+'])], say: s => `New event enquiry\n\n${s.what}, ${s.size.toLowerCase()} guests\n\nPlease send a quote.`}}),
+};
+const shopItems = [['Everyday item', india ? 199 : 9], ['Best seller', india ? 499 : 19], ['New arrival', india ? 899 : 39], ['Gift pack', india ? 1299 : 49], ['Combo offer', india ? 749 : 29], ['Clearance item', india ? 149 : 7]];
+const K = KINDS[Object.hasOwn(KINDS, clean('k', 20)) ? clean('k', 20) : 'service'];
+if (!K.ask) K.ask = shopAsk('Build your order', 'Your real products and prices go here. Orders come straight to you.', K.items || shopItems);
+const full = clean('n', 80);
+const name = (full.length > 60 ? full.slice(0, 60).replace(/[\s&,-]+\S*$/, '') : full) || K.word;
+
+/* ---------- Theme ---------- */
+const own = /^[0-9a-f]{6}$/i.test(q.get('t') || '') ? '#' + q.get('t') : '';
+const brand = readable(own || K.brand);
+const [display, body, weight, fontUrl] = F[K.font];
+const root = document.documentElement.style;
+Object.entries({'--brand': brand, '--deep': mix(brand, '#0a0f14', .5), '--tint': mix(brand, '#ffffff', .91), '--accent': K.accent, '--sky': own && !K.heroInk && K.art !== 'gym' && K.art !== 'hotel' ? brand : K.sky, '--hero-ink': K.heroInk || '#fff', '--ghost': K.heroInk ? '#ffffff99' : '#0000002e', '--btn': K.btn || brand, '--btn-ink': K.btnInk || '#fff',
+  '--display': `"${display}","Noto Sans Bengali","Noto Sans Devanagari",system-ui,sans-serif`, '--body': `"${body}","Noto Sans Bengali","Noto Sans Devanagari",system-ui,sans-serif`, '--dw': weight}).forEach(([k, v]) => root.setProperty(k, v));
+const font = document.createElement('link');
+font.rel = 'stylesheet'; font.href = `https://fonts.googleapis.com/css2?family=${fontUrl}&display=swap`;
+document.head.append(font);
+document.title = `A sample for ${name}`;
+
+/* ---------- Shared bits ---------- */
+let toastTimer;
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 3800); };
+const niceNumber = phone && (phone.length === 12 && phone.startsWith('91') ? `+91 ${phone.slice(2, 7)} ${phone.slice(7)}` : '+' + phone);
+
+function fitSigns() {
+  const ctx = document.createElement('canvas').getContext('2d');
+  const family = getComputedStyle(document.documentElement).getPropertyValue('--display');
+  const width = t => { ctx.font = `${weight} 100px ${family}`; return ctx.measureText(t).width || 1; };
+  document.querySelectorAll('.sign').forEach(g => {
+    const d = g.dataset, w = +d.w, h = +d.h, text = d.caps ? name.toUpperCase() : name, words = text.split(' ');
+    let best = {size: Math.min(w / width(text) * 100, h * .84), lines: [text]};
+    for (let i = 1; i < words.length; i++) {
+      const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+      const size = Math.min(w / Math.max(...lines.map(width)) * 100, h * .47);
+      if (size > best.size) best = {size, lines};
+    }
+    const gap = best.size * 1.02, top = +d.y - gap * (best.lines.length - 1) / 2;
+    g.replaceChildren(...best.lines.map((line, i) => {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.textContent = line;
+      for (const [k, v] of Object.entries({x: d.x, y: top + i * gap + best.size * .35, 'text-anchor': 'middle', 'font-size': best.size, 'font-weight': weight, style: 'font-family:var(--display)'})) t.setAttribute(k, v);
+      return t;
+    }));
+  });
+}
+/* On a phone the building sits under the words; on a wide screen it moves to the right of them. */
+function frameArt() {
+  const svg = $('.hero svg'); if (!svg) return;
+  const box = svg.getBoundingClientRect(), wide = box.width >= 900, ratio = box.width / box.height, w = wide ? Math.max(1180, 780 * ratio) : Math.max(700, 1040 * ratio), h = w / ratio;
+  svg.setAttribute('viewBox', `${600 - w * (wide ? .7 : .5)} ${(wide ? 690 : 672) - h} ${w} ${h}`);
+}
+
+/* ---------- View: sample website ---------- */
+function siteView() {
+  const ask = K.ask, s = {}, qty = (ask.items || []).map((_, i) => i < 2 ? 1 : 0);
+  ask.groups.forEach(g => s[g.id] = g.options ? g.options[0] : g.value);
+  $('#view').innerHTML = `
+  <div class="hero">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing with the name ${esc(name)} on the sign">${ART[K.art](brand, K)}</svg>
+    <div class="wrap">
+      <div class="brandline"><span>${esc(name)}</span><nav><a href="#ask">${esc(K.nav[0])}</a><a href="#find">${esc(K.nav[1])}</a></nav></div>
+      <h1>${esc(local(K.h(name)))}</h1><p>${esc(local(K.p()))}</p>
+      <div class="row"><a class="btn" href="#ask">${esc(K.go)}</a><button class="btn ghost" data-say="On your live website this button calls ${esc(niceNumber || 'your number')}.">Call us</button></div>
+    </div>
+  </div>
+  <section class="band" id="ask"><div class="wrap">
+    <h2>${esc(ask.title)}</h2><p class="lead">${esc(ask.lead)}</p>
+    <div class="ask"><div id="form"></div>
+      <div class="phone"><p>${local('What you get on WhatsApp')}</p><div class="bubble" id="bubble" aria-live="polite"></div><button class="btn" data-say="${local('On your live website this message arrives on your WhatsApp')}.">Send</button></div>
+    </div></div></section>
+  <section class="band find" id="find"><div class="wrap">
+    <h2>Find us</h2>
+    <div class="facts"><div><b>Open</b><span>${esc(K.hours)}</span></div><div><b>Phone</b><span>${esc(niceNumber || 'Your number')}</span></div><div><b>Where</b><span>${esc(city ? name + ', ' + city : 'Your address and map')}</span></div></div>
+    <p class="note" style="margin-top:26px">Timings, prices and items on this page are examples. We replace them with yours.</p>
+  </div></section>
+  <footer><div class="wrap"><span>${esc(name)}${city ? ', ' + esc(city) : ''}</span><span>Sample made by BlackWatch Technologies</span></div></footer>`;
+
+  const form = $('#form');
+  form.innerHTML = (ask.items ? `<ul class="items">${ask.items.map(([n, p], i) => `<li><span><b>${esc(n)}</b><small>${money(p)}</small></span><span class="step"><button data-q="${i}" data-d="-1" aria-label="Less ${esc(n)}">&minus;</button><output id="q${i}"></output><button data-q="${i}" data-d="1" aria-label="More ${esc(n)}">+</button></span></li>`).join('')}</ul><div style="height:22px"></div>` : '')
+    + ask.groups.map(g => `<div class="group"><b>${esc(g.label)}</b>${g.options ? `<div class="chips">${g.options.map(o => `<button data-g="${g.id}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : `<span class="step"><button data-c="${g.id}" data-d="-1" aria-label="Fewer ${esc(g.label)}">&minus;</button><output id="c-${g.id}"></output><button data-c="${g.id}" data-d="1" aria-label="More ${esc(g.label)}">+</button></span>`}</div>`).join('');
+  const paint = () => {
+    ask.groups.forEach(g => g.options ? form.querySelectorAll(`[data-g="${g.id}"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.o === s[g.id])) : $('#c-' + g.id).textContent = s[g.id]);
+    qty.forEach((n, i) => $('#q' + i).textContent = n);
+    const on = (ask.items || []).map(([n, p], i) => [n, p, qty[i]]).filter(r => r[2]);
+    $('#bubble').textContent = ask.items && !on.length ? 'Add something to see the order you would receive.' : ask.say(s, on.map(r => `${r[2]} x ${r[0]}`).join('\n'), money(on.reduce((t, r) => t + r[1] * r[2], 0)));
+  };
+  form.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.g) s[d.g] = d.o;
+    if (d.c) { const g = ask.groups.find(x => x.id === d.c); s[d.c] = Math.max(1, Math.min(g.max, s[d.c] + +d.d)); }
+    if (d.q) qty[d.q] = Math.max(0, qty[d.q] + +d.d);
+    paint();
+  };
+  paint(); frameArt(); fitSigns();
+}
+
+/* ---------- View: GST billing counter ---------- */
+/* [item, price, GST %, stock]. Shop prices include GST, as MRP does; restaurant prices do not. */
+const STOCK = {
+  restaurant: [['Veg thali', 180, 5, 40], ['Paneer butter masala', 240, 5, 22], ['Chicken biryani', 260, 5, 18], ['Masala dosa', 120, 5, 30], ['Butter naan', 45, 5, 80], ['Sweet lassi', 80, 5, 6]],
+  pharmacy: [['Paracetamol 650', 32, 5, 64], ['ORS sachet', 22, 5, 110], ['Vitamin C', 45, 5, 38], ['Crepe bandage', 120, 5, 5], ['Thermometer', 199, 5, 12], ['Hand wash', 99, 5, 24]],
+  hardware: [['Cement 50 kg', 370, 18, 140], ['TMT bar 12 mm', 640, 18, 85], ['Wall putty 20 kg', 780, 18, 7], ['PVC pipe 1 inch', 210, 18, 60], ['Exterior paint 4 L', 1650, 18, 16], ['Door hinges', 140, 18, 48]],
+  grocery: [['Atta 5 kg', 245, 5, 32], ['Basmati rice 5 kg', 620, 5, 14], ['Mustard oil 1 L', 185, 5, 6], ['Detergent 1 kg', 120, 18, 27], ['Hair oil 200 ml', 95, 5, 33], ['Biscuits', 30, 5, 120]],
+  fashion: [['Cotton shirt', 899, 5, 26], ['Kurta set', 1499, 5, 14], ['Handloom saree', 2199, 5, 9], ['Denim jeans', 1299, 5, 31], ['Kids wear', 599, 5, 4], ['Dupatta', 349, 5, 40]],
+  electronics: [['LED TV 43 inch', 24990, 18, 5], ['Mixer grinder', 3290, 18, 12], ['Ceiling fan', 2150, 18, 20], ['Bluetooth speaker', 1499, 18, 18], ['Phone charger', 599, 18, 45], ['Power bank', 1299, 18, 3]],
+  furniture: [['Sofa, 3 seater', 24500, 18, 4], ['Bed, queen', 28900, 18, 6], ['Dining set', 21500, 18, 3], ['Study table', 6900, 18, 11], ['Wardrobe', 18900, 18, 5], ['Mattress', 9900, 18, 9]],
+  shop: [['Everyday item', 199, 18, 60], ['Best seller', 499, 18, 35], ['New arrival', 899, 18, 22], ['Gift pack', 1299, 18, 6], ['Combo offer', 749, 18, 17], ['Clearance item', 149, 18, 80]],
+};
+const till = {sales: 18460, bills: 41, credit: 6200, no: 1042, pay: 'Cash', cart: null};
+function billingView() {
+  const id = Object.hasOwn(STOCK, clean('k', 20)) ? clean('k', 20) : 'shop', stock = STOCK[id], added = id === 'restaurant';
+  till.cart ||= stock.map((_, i) => i < 2 ? 2 - i : 0);
+  const rs = (n, d = 2) => n.toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d});
+  $('#view').innerHTML = `<div class="app"><div class="wrap">
+    <h1>Billing counter, ${esc(name)}</h1><p class="lead">Tap items to make a bill. GST, stock and ${added ? 'table bills' : 'credit (udhar)'} are worked out for you.</p>
+    <div class="kpis"><div><b id="k1"></b><span>Sales today</span></div><div><b id="k2"></b><span>Bills today</span></div><div><b id="k3"></b><span>Credit to collect</span></div></div>
+    <div class="till"><div class="goods" id="goods"></div>
+      <div class="bill"><h2>${esc(name)}</h2><div class="c">${esc([city, niceNumber].filter(Boolean).join(' | '))}</div><div class="c">Tax invoice <span id="no"></span></div><hr><div id="lines"></div>
+        <div class="pay">${['Cash', 'UPI', 'Credit'].map(p => `<button data-pay="${p}">${p}</button>`).join('')}</div><button class="btn" id="save">Save bill</button></div>
+    </div><p class="note" style="margin-top:18px">Items, prices, stock and totals are examples.</p></div></div>`;
+  const paint = () => {
+    $('#k1').textContent = '₹' + rs(till.sales, 0); $('#k2').textContent = till.bills; $('#k3').textContent = '₹' + rs(till.credit, 0); $('#no').textContent = 'no. ' + till.no;
+    $('#goods').innerHTML = stock.map(([n, p, , st], i) => `<button data-i="${i}"><b>${esc(n)}</b><span>₹${rs(p, 0)}<em class="${st <= 7 ? 'low' : ''}" style="font-style:normal">${st} left</em></span></button>`).join('');
+    document.querySelectorAll('[data-pay]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pay === till.pay));
+    const on = till.cart.map((n, i) => [i, n]).filter(r => r[1]), tax = {};
+    let base = 0;
+    on.forEach(([i, n]) => { const [, p, g] = stock[i], v = added ? p * n : p * n / (1 + g / 100); base += v; tax[g] = (tax[g] || 0) + v * g / 100; });
+    const taxSum = Object.values(tax).reduce((a, b) => a + b, 0), total = Math.round(base + taxSum);
+    till.total = total;
+    $('#lines').innerHTML = on.length ? `<table>${on.map(([i, n]) => `<tr><td>${esc(stock[i][0])}</td><td>${n} x ${rs(stock[i][1], 0)}</td><td>${rs(stock[i][1] * n)}</td></tr>`).join('')}</table><hr><table><tr><td>Taxable value</td><td></td><td>${rs(base)}</td></tr>${Object.entries(tax).map(([g, v]) => `<tr><td>CGST ${g / 2}%</td><td></td><td>${rs(v / 2)}</td></tr><tr><td>SGST ${g / 2}%</td><td></td><td>${rs(v / 2)}</td></tr>`).join('')}<tr class="total"><td>Total</td><td></td><td>₹${rs(total, 0)}</td></tr></table>` : '<p class="empty">Tap an item to start a bill.</p>';
+    $('#save').disabled = !on.length;
+  };
+  $('#view').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.i) { const i = +b.dataset.i; if (till.cart[i] < stock[i][3]) till.cart[i]++; else toast(`Only ${stock[i][3]} left in stock: ${stock[i][0]}.`); }
+    if (b.dataset.pay) till.pay = b.dataset.pay;
+    if (b.id === 'save') {
+      till.cart.forEach((n, i) => stock[i][3] -= n);
+      till.sales += till.total; till.bills++; till.no++;
+      if (till.pay === 'Credit') till.credit += till.total;
+      toast(till.pay === 'Credit' ? `₹${rs(till.total, 0)} added to the customer's credit. Stock updated.` : `Bill saved and stock updated. The customer gets it on WhatsApp.`);
+      till.cart = stock.map(() => 0);
+    }
+    paint();
+  };
+  paint();
+}
+
+/* ---------- View: school office ---------- */
+function schoolView() {
+  const kids = [['Ananya Das', 1], ['Rahul Sharma', 1], ['Fatima Khan', 0], ['Arjun Nair', 1], ['Priya Patel', 1]], dues = [['Rohan Verma', 'Class 4', 3200], ['Sneha Iyer', 'Class 7', 4100], ['Imran Ali', 'Class 2', 2800]], marks = [['Mathematics', 86, 'A'], ['Science', 78, 'B+'], ['English', 91, 'A+'], ['Social studies', 73, 'B'], ['Computer', 88, 'A']];
+  const today = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short'}).format(new Date());
+  $('#view').innerHTML = `<div class="app"><div class="wrap">
+    <h1>School office, ${esc(name)}</h1><p class="lead">Mark attendance, collect fees and print report cards in one place. Parents get their messages automatically.</p>
+    <div class="kpis"><div><b id="k1"></b><span>Present in this class</span></div><div><b id="k2"></b><span>Fees still due</span></div><div><b>${dues.length}</b><span>Families to remind</span></div></div>
+    <div class="till desk">
+      <div class="sheet"><h2>Attendance, ${today}</h2><p class="note">Tap to change.</p><ul id="kids"></ul><div class="bubble" id="absent"></div></div>
+      <div class="sheet"><h2>Fees due</h2><p class="note">One tap sends the reminder.</p><ul id="dues"></ul><div class="bubble" id="fee">Parents get the amount and a payment link.</div></div>
+      <div class="sheet"><h2>Report card, Ananya Das</h2><p class="note">Half-yearly exam</p><table style="margin-top:12px"><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>${marks.map(m => `<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('')}<tr><th>Average</th><th>${(marks.reduce((t, m) => t + m[1], 0) / marks.length).toFixed(1)}</th><th>A</th></tr></table></div>
+    </div><p class="note" style="margin-top:18px">All names and numbers are examples.</p></div></div>`;
+  const paint = () => {
+    const away = kids.filter(k => !k[1]).map(k => k[0]);
+    $('#k1').textContent = `${kids.length - away.length} of ${kids.length}`; $('#k2').textContent = '₹' + dues.reduce((t, d) => t + d[2], 0).toLocaleString('en-IN');
+    $('#kids').innerHTML = kids.map((k, i) => `<li>${k[0]}<button data-kid="${i}" aria-pressed="${!!k[1]}">${k[1] ? 'Present' : 'Absent'}</button></li>`).join('');
+    $('#dues').innerHTML = dues.map((d, i) => `<li><span>${d[0]}<br><small class="note">${d[1]}, ₹${d[2].toLocaleString('en-IN')}</small></span><button data-due="${i}">${d[3] ? 'Sent' : 'Remind'}</button></li>`).join('');
+    $('#absent').textContent = away.length ? `To the parent of ${away[0]}:\n${away[0].split(' ')[0]} is absent today, ${today}. Please let us know if this is a surprise. ${name}` : 'Everyone is in. No messages to send.';
+  };
+  $('#view').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.kid) kids[b.dataset.kid][1] ^= 1;
+    if (b.dataset.due) { const d = dues[b.dataset.due]; d[3] = 1; $('#fee').textContent = `To the parent of ${d[0]}:\n₹${d[2].toLocaleString('en-IN')} is due for ${d[1]}. Pay here: [link]. ${name}`; }
+    paint();
+  };
+  paint();
+}
+
+/* ---------- Frame and start ---------- */
+const VIEWS = {site: ['Website', siteView], ...(india && K.billing && {billing: ['Billing', billingView]}), ...(india && K.office && {school: ['School software', schoolView]})};
+function open(id, keep) {
+  $('#view').onclick = null;
+  VIEWS[id][1]();
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === id));
+  if (!keep) scrollTo(0, 0);
+}
+$('#for').textContent = `Made for ${name}`;
+$('#talk').href = `https://wa.me/${BW.wa}?text=${encodeURIComponent(`Hi, I saw the sample you made for ${name}${ref ? ` (ref ${ref})` : ''}. I would like to know more.`)}`;
+if (Object.keys(VIEWS).length > 1) {
+  $('#tabs').hidden = false;
+  $('#tabs').innerHTML = Object.entries(VIEWS).map(([id, [t]]) => `<button role="tab" data-v="${id}">${t}</button>`).join('');
+  $('#tabs').onclick = e => e.target.dataset.v && open(e.target.dataset.v);
+} else $('#frame').classList.add('solo');
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) toast(b.dataset.say); });
+open(Object.hasOwn(VIEWS, q.get('v') || '') ? q.get('v') : 'site', true);
+addEventListener('resize', frameArt);
+font.onload = () => document.fonts.load(`${weight} 40px "${display}"`).then(fitSigns);
+}
+</script>
+</body>
+</html>
