@@ -11,35 +11,53 @@ Finds companies that have outgrown registers and Excel, reads on their own websi
 
 Prices are the ones on the BlackWatch website, and are only mentioned to companies in India.
 
-No website is needed or changed. The email carries a picture of the sample, and a call shows the rest.
+No website is needed or changed. The email carries a picture of the sample and a link to try it.
 
 There are two ways to run it:
 
-1. **Claude sends from your connected Gmail.** Nothing to set up. Claude writes to the next companies on the leads page every day, reads the replies and tells you about them.
+1. **The leads page.** One tap on a company sends the email from your own Gmail, or opens a WhatsApp chat with the message and the link to their sample already written. Another button sends the next ten emails. The page finds the answers in Gmail by itself.
 2. **A Google Sheet sends by itself.** Free and independent of Claude, but you set it up once. The steps are below.
 
 | File | What it is |
 |---|---|
 | `prospects/build_prospects.py` | Finds companies: writes `blackwatch-prospects.csv`. |
 | `prospects/qualify.js` | Reads the website of each one and keeps the real leads: writes `leads.json` with contact details, proof, offer and message, the best chances first. |
-| `page/index.html` | The leads page (in Bengali): every lead with its demo, and who was written to and who answered. Kept private on claude.ai. |
-| `send/mail.js` | Builds an email with a picture of the sample that shows the company's name. Sends nothing. |
+| `page/index.html` | The leads page (in Bengali): every lead with its demo, the buttons that send, and who answered. Kept private on claude.ai. |
+| `page/parts.js` | Makes the files that the page needs. |
+| `send/text.js` | The email, the reminder, the WhatsApp text, the link to a sample, and what an answer means. |
+| `send/pictures.js` | Takes a picture of the sample of every lead for the emails. |
+| `send/mail.js` | Builds single emails as files. Sends nothing. |
+| `send/video.js` | Films the sample with a company's name on it, half a minute long, for WhatsApp. |
 | `demo/demo.html` | The sample: an ERP, a data pipeline and a SaaS platform that can be tried out. One page serves every company. |
 | `Code.js` | The rules for what counts as proof, the messages, and the Google Sheet automation. |
 
 Lists of companies and leads are not in this repository, because they hold real contact details.
 
-## With Claude
+## The leads page
 
 ```
-python prospects/build_prospects.py                                   # about four minutes
+python prospects/build_prospects.py                                    # about four minutes
 node prospects/qualify.js blackwatch-prospects.csv page/leads.json 70  # about fifteen minutes for 9,500 companies
-node send/mail.js page/leads.json out "Your Name" L0001 L0002          # emails and pictures for two leads
+node send/pictures.js page/leads.json page/pic                         # about five minutes for 1,600 leads
+node page/parts.js page/leads.json page/pic out                        # out/site is the page, out/parts its data
 ```
 
-The leads page is published with `page/index.html`, `page/leads.json` and `demo/demo.html`. Its database holds one document, `state/now`: `sent` (id and date), `replies` (id, date, kind, words) and `skip` (id).
+It takes two artifacts on claude.ai:
 
-Rules for every sending day: only leads that are not in `sent` or `skip`, from the top of the page; never someone you already exchanged emails with; 10 a day at first and never more than 25; Monday to Saturday between 10 am and 5 pm Indian time; companies abroad only once a postal address is in the signature. A "stop" or a plain "no" ends it for good. There is one follow-up after four days.
+- **The sample** (`demo/demo.html` as `index.html`), shared with everyone who has the link. It knows no company. The name, the trade and the towns come from the link, for example `#Rangoli-Preschool--school-saas-5--Surat--Ahmedabad`.
+- **The leads page** (`out/site`), which stays private. It declares `db` with every path readable and writable by the owner only, `downloads`, and the Gmail connector with `send_message`, `create_draft`, `search_threads` and `get_thread`. The files of `out/parts` go into its database as `leads/index`, `leads/p01` and so on. They are never published beside the page, because a file there is open to everyone who gets the link.
+
+The document `state/now` holds the rest: `me` (name and address of the sender), `demo` (link to the sample), `open` (the sample is shared), `address` (postal address, for the US), and by lead id `sent`, `via`, `thread`, `remind`, `replies` and `skip`.
+
+What the page takes care of:
+
+- An email can be stopped for four seconds after the tap.
+- Nobody gets a first email twice, and someone you already exchanged emails with only gets one if you insist.
+- 30 emails a day at most, four to eight seconds apart. More could get a private Gmail account locked.
+- No email to the US without your postal address in it, as the law there demands.
+- If an answer from Gmail gets lost on the way, the page looks into *Sent* before anyone can press again.
+- After four days without an answer the button offers one reminder, in the same conversation, and never a second one.
+- WhatsApp opens with the text written, and you press send yourself. Sending to strangers automatically is against WhatsApp's rules.
 
 ## With a Google Sheet
 
@@ -80,7 +98,7 @@ The Leads tab is your client list:
 
 To stop from your phone, change *Mode* on the Settings tab to `PAUSED`.
 
-**What to expect.** The first list of 9,481 companies gave 1,600 leads, 1,134 of them in India. At 25 emails a day, follow-ups included, about 13 new companies hear from you each day, so they last four to five months. Published averages for replies to cold email run from [0.5%](https://belkins.io/blog/cold-email-response-rates) to [3.4%](https://instantly.ai/cold-email-benchmark-report-2026) of the companies written to, which would be roughly 2 to 12 replies a month. Not every reply is a client. Your own numbers are on the Results tab.
+**What to expect.** The first list of 9,481 companies gave 1,600 leads, 1,134 of them in India. The sheet sends up to 25 emails a day, follow-ups included, so about 13 new companies hear from you each day and the list lasts four to five months. With the leads page you set the pace. Published averages for replies to cold email run from [0.5%](https://belkins.io/blog/cold-email-response-rates) to [3.4%](https://instantly.ai/cold-email-benchmark-report-2026) of the companies written to, which would be roughly 2 to 12 replies a month. Not every reply is a client. Your own numbers are on the Results tab.
 
 ## Rules it follows
 

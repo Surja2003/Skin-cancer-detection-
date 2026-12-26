@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample by BlackWatch Technologies</title>
+<meta name="claude:search" content="A working sample of an ERP, a school ERP, a data pipeline and a SaaS platform by BlackWatch Technologies. The visitor picks a branch, makes a bill or marks a student absent, and watches stock, dues and the owner's evening report change. Drawn shop fronts in the colours of each trade; every number is an example.">
 <!-- Samples carry other companies' names, so they must never show up in search results. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="A working ERP sample made for your company by BlackWatch Technologies.">
@@ -15,6 +16,9 @@
       n name   k kind (see KINDS)   b places, up to four   m how many places in all, or "all" when the number is not known   r reference
       t brand colour from their own site, e.g. 0b5d66   o country code (default IN)
       v opening view: erp | pipeline | saas
+  On claude.ai only a plain name may follow the #, so there the same details are written as
+    #Rangoli-Preschool--school-saas-5--Surat--Ahmedabad--Unjha
+  A space is -, and any other sign is Z and its code (Z26 is &). See link() in send/text.js.
   Everything from the link is treated as text, never as markup.
 -->
 <style>
@@ -180,11 +184,14 @@ table{width:100%;border-collapse:collapse}
 
 <script>
 {
+let quit = () => {};
+/** Shows the sample of one company. */
+function show(q) {
+quit();
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- What the link says about the company ---------- */
-const q = new URLSearchParams(location.search || location.hash.slice(1)); // the leads page passes them after the #
 const tidy = (s, max) => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const clean = (k, max) => tidy(q.get(k), max);
 const ref = clean('r', 12).replace(/[^\w-]/g, '');
@@ -348,6 +355,7 @@ const KINDS = {
   restaurant: {art: 'restaurant', font: 'baloo', brand: '#a8281f', accent: '#f2b134', word: 'Your Restaurant', place: ['outlet', 'outlets'], partner: ['franchise outlet', 'franchise outlets'], items: [['Veg thali', 180, 5], ['Paneer butter masala', 240, 5], ['Chicken biryani', 260, 5], ['Masala dosa', 120, 5], ['Butter naan', 45, 5], ['Sweet lassi', 80, 5]], abroad: ['Lunch special', 'Grilled chicken', 'Pasta of the day', 'House salad', 'Garlic bread', 'Fresh juice'], stock: ['Rice, kg', 'Cooking oil, L', 'Paneer, kg', 'Gas cylinder'], stockAbroad: ['Rice, kg', 'Cooking oil, L', 'Cheese, kg', 'Take-away boxes']},
   hotel: {art: 'hotel', font: 'marcellus', brand: '#0b5d66', accent: '#f58a6c', word: 'Your Hotel', place: ['location', 'locations'], partner: ['partner hotel', 'partner hotels'], items: [['Standard room, night', 1800, 5], ['Deluxe room, night', 2800, 5], ['Extra bed', 500, 5], ['Breakfast', 220, 5], ['Laundry', 150, 5], ['Airport pick-up', 900, 5]], stock: ['Bed linen sets', 'Towels', 'Toiletry kits', 'Drinking water, crate']},
   clinic: {art: 'clinic', font: 'figtree', brand: '#0e6f7c', accent: '#ff8a7a', word: 'Your Clinic', place: ['clinic', 'clinics'], partner: ['partner clinic', 'partner clinics'], items: [['Consultation', 500, 0], ['Follow-up visit', 300, 0], ['Blood test', 450, 0], ['X-ray', 600, 0], ['Dressing', 250, 0], ['Health check-up', 1900, 0]], stock: ['Gloves, box', 'Syringes', 'Test kits', 'Masks, box']},
+  hearing: {art: 'clinic', font: 'figtree', brand: '#0b6fb0', accent: '#ffb84d', word: 'Your Hearing Centre', place: ['branch', 'branches'], partner: ['partner centre', 'partner centres'], items: [['BTE hearing aid', 12500, 0], ['RIC, rechargeable', 28000, 0], ['CIC, invisible', 24000, 0], ['Battery pack', 250, 0], ['Ear mould', 600, 0], ['Dry box', 450, 0]]},
   salon: {art: 'salon', font: 'bodoni', brand: '#6b2146', accent: '#f0b45a', word: 'Your Salon', place: ['branch', 'branches'], partner: ['franchise', 'franchises'], items: [['Haircut', 350, 5], ['Hair colour', 1800, 5], ['Facial', 900, 5], ['Manicure', 500, 5], ['Head massage', 400, 5], ['Party make-up', 2500, 5]], stock: ['Hair colour tubes', 'Shampoo, 1 L', 'Facial kits', 'Towels']},
   gym: {art: 'gym', font: 'anton', brand: '#b32b19', accent: '#ff9a5c', word: 'Your Gym', place: ['branch', 'branches'], partner: ['franchise', 'franchises'], items: [['Monthly pass', 1500, 5], ['Quarterly pass', 3900, 5], ['Yearly pass', 12000, 5], ['Personal training', 4500, 5], ['Yoga class', 300, 5], ['Day pass', 200, 5]], stock: ['Protein bars', 'Towels', 'Shakers', 'Cleaning spray']},
   auto: {art: 'van', font: 'archivo', brand: '#a3271f', accent: '#f5b942', word: 'Your Workshop', place: ['workshop', 'workshops'], partner: ['partner workshop', 'partner workshops'], items: [['Full service', 2900, 18], ['Oil change', 1100, 18], ['Wheel alignment', 600, 18], ['Brake pads', 1450, 18], ['Battery', 4800, 18], ['Car wash', 400, 18]], stock: ['Engine oil, L', 'Brake pads', 'Air filters', 'Batteries']},
@@ -449,13 +457,13 @@ function erpView() {
     $('#k1').textContent = money(sum); $('#k2').textContent = shop.places.reduce((t, p) => t + p.bills, 0); $('#k3').textContent = money(owed());
     document.querySelectorAll('[data-place]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.place === shop.at));
     shop.places.forEach((p, i) => $(`[data-line="${i}"]`).textContent = `${money(p.sales)} today`);
-    $('#where').textContent = `New bill in ${places[shop.at]}`; $('#addr').textContent = `${places[shop.at]} | ${india ? 'Tax invoice' : 'Receipt'} no. ${shop.no}`;
+    $('#where').textContent = `New bill in ${places[shop.at]}`; $('#addr').textContent = `${places[shop.at]} | ${!india ? 'Receipt' : cart.some(([i]) => items[i][2]) ? 'Tax invoice' : 'Bill'} no. ${shop.no}`;
     $('#goods').innerHTML = items.map(([n, p], i) => `<button data-i="${i}"><b>${esc(n)}</b><span>${money(p)}${goods ? `<em class="${here.stock[i] <= LOW ? 'low' : ''}">${here.stock[i]} left</em>` : ''}</span></button>`).join('');
-    let base = 0;
-    cart.forEach(([i, n]) => { const [, p, g] = items[i], v = K.mrp ? p * n / (1 + g / 100) : p * n; base += v; if (g) tax[g] = (tax[g] || 0) + v * g / 100; });
-    shop.sum = Math.round(base + Object.values(tax).reduce((a, b) => a + b, 0));
+    let base = 0, free = 0;
+    cart.forEach(([i, n]) => { const [, p, g] = items[i], v = K.mrp ? p * n / (1 + g / 100) : p * n; if (g) { base += v; tax[g] = (tax[g] || 0) + v * g / 100; } else free += v; });
+    shop.sum = Math.round(base + free + Object.values(tax).reduce((a, b) => a + b, 0));
     const f = v => v.toLocaleString(india ? 'en-IN' : 'en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    $('#lines').innerHTML = cart.length ? `<table>${cart.map(([i, n]) => `<tr><td>${esc(items[i][0])}</td><td>${n} x ${n0(items[i][1])}</td><td>${f(items[i][1] * n)}</td></tr>`).join('')}</table><hr><table>${Object.keys(tax).length ? `<tr><td>Taxable value</td><td></td><td>${f(base)}</td></tr>` : ''}${Object.entries(tax).map(([g, v]) => `<tr><td>CGST ${g / 2}%</td><td></td><td>${f(v / 2)}</td></tr><tr><td>SGST ${g / 2}%</td><td></td><td>${f(v / 2)}</td></tr>`).join('')}<tr class="total"><td>Total</td><td></td><td>${money(shop.sum)}</td></tr></table>` : '<p class="empty">Tap an item to start a bill.</p>';
+    $('#lines').innerHTML = cart.length ? `<table>${cart.map(([i, n]) => `<tr><td>${esc(items[i][0])}</td><td>${n} x ${n0(items[i][1])}</td><td>${f(items[i][1] * n)}</td></tr>`).join('')}</table><hr><table>${Object.keys(tax).length ? `<tr><td>Taxable value</td><td></td><td>${f(base)}</td></tr>${free ? `<tr><td>No GST</td><td></td><td>${f(free)}</td></tr>` : ''}` : ''}${Object.entries(tax).map(([g, v]) => `<tr><td>CGST ${g / 2}%</td><td></td><td>${f(v / 2)}</td></tr><tr><td>SGST ${g / 2}%</td><td></td><td>${f(v / 2)}</td></tr>`).join('')}<tr class="total"><td>Total</td><td></td><td>${money(shop.sum)}</td></tr></table>` : '<p class="empty">Tap an item to start a bill.</p>';
     $('#save').disabled = !cart.length;
     document.querySelectorAll('[data-pay]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pay === shop.pay));
     const cols = places.length > 3 ? places.slice(0, 3) : places;
@@ -548,7 +556,8 @@ function pipelineView() {
 
 /* ---------- SaaS: every dealer, franchise or campus gets a login, the owner sees all ---------- */
 const PLANS = india ? [['Basic', 999], ['Plus', 2499]] : [['Basic', 29], ['Plus', 79]];
-const names = places.length > 2 ? places.map(p => `${p} ${one}`) : india ? ['Gupta Agencies, Nagpur', 'New Bharat Traders, Bhopal', 'Lakshmi Stores, Raipur'] : ['Harbour Trading', 'Oakwood & Co', 'Northside Supplies'];
+const traders = /dealer|retailer|agent/.test(partner);
+const names = places.length > 2 ? places.map(p => `${p} ${one}`) : traders ? india ? ['Gupta Agencies, Nagpur', 'New Bharat Traders, Bhopal', 'Lakshmi Stores, Raipur'] : ['Harbour Trading', 'Oakwood & Co', 'Northside Supplies'] : (india ? ['Nagpur', 'Bhopal', 'Raipur'] : ['Harbour', 'Oakwood', 'Northside']).map(t => `${t} ${partner}`);
 const saas = {who: 0, cart: items.map((_, i) => i < 1 ? 5 : 0), list: names.map((n, i) => ({n, plan: i % 2, off: [12, 8, 10, 6][i % 4]})), orders: [{who: 1, text: `3 x ${items[1][0]}`, sum: Math.round(items[1][1] * 3 * .92), ok: 0}]};
 if (total > names.length) saas.extra = total - names.length;
 const word = places.length > 2 ? [one, more] : [partner, partners];
@@ -592,6 +601,24 @@ $('#tabs').innerHTML = Object.entries(VIEWS).map(([id, [t]]) => `<button role="t
 $('#tabs').onclick = e => e.target.dataset.v && open(e.target.dataset.v);
 open(Object.hasOwn(VIEWS, q.get('v') || '') ? q.get('v') : 'erp', true);
 font.onload = () => document.fonts.load(`${weight} 40px "${display}"`).then(fitSigns);
+quit = () => life.abort();
+}
+
+function details(hash) {
+  if (hash.includes('=')) return new URLSearchParams(hash); // the leads page passes them this way
+  const [n, kind = '', ...towns] = hash.split('--'), read = s => { try { return decodeURIComponent(s.replace(/-/g, ' ').replace(/Z([0-9A-F]{2})/g, '%$1')); } catch (e) { return ''; } };
+  const q = new URLSearchParams({n: read(n), b: towns.map(read).join('~')});
+  for (const w of kind.split('-')) q.set(/^(pipeline|saas)$/.test(w) ? 'v' : /^(\d{1,3}|all)$/.test(w) ? 'm' : /^[A-Z]{2}$/.test(w) ? 'o' : /^c[0-9a-f]{6}$/.test(w) ? 't' : 'k', w.replace(/^c(?=[0-9a-f]{6}$)/, ''));
+  return q;
+}
+/* For someone without an account claude.ai puts a ticket of its own into the address, so only a query with a name counts. */
+const given = () => /[?&][nk]=/.test(location.search) ? new URLSearchParams(location.search) : details(location.hash.slice(1));
+/* On claude.ai the name after the # can arrive a moment later than the page, and without an event for it. */
+let shown = null;
+const look = () => { const q = given(), now = q.toString(); if (now !== shown && (q.get('n') || performance.now() > 1200)) { shown = now; show(q); } };
+look();
+addEventListener('hashchange', look);
+setInterval(look, 200);
 }
 </script>
 </body>

@@ -642,7 +642,8 @@ function sampleLink(lead, found, view) {
 
 /** What demo.html needs to know to show itself as this company's own. */
 function sampleQuery(lead, found, view) {
-  const q = {n: lead.Business, k: lead.Type, b: found.places.slice(0, 4).join('~'), m: found.count > Math.min(found.places.length, 4) ? found.count : found.signs.some(s => s.id === 'branches') ? 'all' : '', t: found.colour, o: lead.Country === 'IN' ? '' : lead.Country, v: view === 'erp' ? '' : view, r: lead.Ref};
+  const hearing = /\bhearing\b|audiolog/i.test(lead.Business) && !/optic|eye/i.test(lead.Business); // a hearing aid shop sells neither X-rays nor sofas
+  const q = {n: lead.Business, k: hearing ? 'hearing' : lead.Type, b: found.places.slice(0, 4).join('~'), m: found.count > Math.min(found.places.length, 4) ? found.count : found.signs.some(s => s.id === 'branches') ? 'all' : '', t: found.colour, o: lead.Country === 'IN' ? '' : lead.Country, v: view === 'erp' ? '' : view, r: lead.Ref};
   return Object.keys(q).filter(k => q[k]).map(k => k + '=' + encodeURIComponent(q[k]).replace(/%20/g, '+')).join('&');
 }
 

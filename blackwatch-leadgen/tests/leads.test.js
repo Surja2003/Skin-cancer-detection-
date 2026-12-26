@@ -75,6 +75,10 @@ test('reads addresses the way each country writes them', () => {
 for (const [what, text] of [['a visitor counter', 'Total visitors in Pune 411045, in Delhi 110001000'], ['round numbers', 'Pune 400000 happy customers, Mumbai 500000 meals'], ['the wrong postal zone', 'Delhi Road, Meerut 700001. Mumbai Naka 452001'], ['a phone number', 'Pune +91 411045 2233, Delhi 110-001-22'], ['one place under two names', 'Kanoi, Jaisalmer 345001. Fort Road, Pokhran, Jaisalmer. Sam, Jodhpur 345001'],
   ['an exam board', 'Our school in Pune 411045. Affiliated to CBSE, Preet Vihar, Delhi 110092'], ['a list of delivery areas', 'Office: Mill Road, Howrah 711102. We deliver! Quick test: Kolkata (700001), Howrah (711101), Siliguri (734001), Delhi (110001)'], ['a post box', 'Office: Pune 411045. Mail: P.O. Box 1234, Mumbai 400001. PO Box 88, Delhi 110001'], ['an embassy and a trade fair', 'Office: Pune 411045. German Consulate, Nariman Point, Mumbai 400021. Meet us at Auto Expo, Greater Noida 201306']])
   test(`is not an address: ${what}`, () => assert.equal(says(text), undefined));
+test('a hearing aid company gets the sample made for its trade', () => {
+  assert.match(lead(hotel({name: 'Seaview Hearing Care', kind: 'clinic'})).Sample, /&k=hearing&/);
+  assert.match(lead(hotel({name: 'Seaview Opticians and Hearing Care', kind: 'clinic'})).Sample, /&k=clinic&/);
+});
 test('an address printed twice in a row is still one address', () => assert.equal(says('4 Beach Road, Puri 752001 | Puri 752001. Station Road, Digha 721428')['Why them'], 'Addresses in Puri and Digha'));
 test('schools get the school ERP and its own price', () => {
   const l = lead(hotel({name: 'Seaview Preschool', kind: 'school'}));
