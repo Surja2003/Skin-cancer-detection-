@@ -1,22 +1,31 @@
 # BlackWatch lead automation
 
-Finds businesses that need what BlackWatch sells, checks what each one lacks, makes a personal sample for it, emails it, watches for replies, and alerts you when someone wants a meeting, a price or to buy.
+Finds companies that have outgrown registers and Excel, reads on their own website what they need, prepares a working sample with their name on it, emails it, watches for replies, and alerts you when someone wants a meeting, a price or to buy.
+
+| What their website shows | What is offered | From |
+|---|---|---|
+| Addresses in several towns, "Our Branches" or "Unit II" | ERP setup | ₹14,999 |
+| The same at a school or an institute | School ERP | ₹19,999 |
+| "60+ Dealers", "Become a dealer", or five or more branches | SaaS platform with a login for each of them | ₹49,999 |
+| An online shop next to branches, or Google Forms | Data pipeline with dashboards | ₹14,999 |
+
+Prices are the ones on the BlackWatch website, and are only mentioned to companies in India.
 
 It runs inside a Google Sheet, so there is no server, no monthly cost and nothing to keep switched on.
 
 | File | What it is |
 |---|---|
 | `Code.js` | The automation. You paste it into the Google Sheet once. |
-| `demo/demo.html` | The sample page. One page serves every business: the link carries their name, city and type. |
-| `prospects/build_prospects.py` | Makes a new list of businesses when you want one. |
-| `blackwatch-prospects.csv` | The first list: 12,006 businesses, from all 36 states and union territories of India and five other countries. It is not in this repository, because it holds real contact details. |
+| `demo/demo.html` | The sample: an ERP, a data pipeline and a SaaS platform that can be tried out. One page serves every company, because the link carries its name, trade and towns. |
+| `prospects/build_prospects.py` | Makes a new list of companies when you want one. |
+| `blackwatch-prospects.csv` | The first list: 9,481 companies, from all 36 states and union territories of India, the US, Australia, the UK and New Zealand. It is not in this repository, because it holds real contact details. |
 
 ## Set it up
 
 **1. Choose the Gmail account that will send.** Do not use technologiesblackwatch@gmail.com. Google advises against writing to people who did not sign up, and it can block an account when too many people mark its mail as spam. You do not want to lose your main address that way. The best choice is a Google Workspace mailbox on blackwatchtechnologies.in (the domain has no mailbox today). A separate Gmail account that has been in normal use for a few weeks also works.
 
 **2. Publish the sample page.** Copy `demo/demo.html` into the `public/` folder of the BlackWatch website repository and push. Then open
-`https://www.blackwatchtechnologies.in/demo.html?n=Hotel+Sagar+Kinara&k=hotel&c=Puri` and check that you see the sample.
+`https://www.blackwatchtechnologies.in/demo.html?n=Example+Hotels&k=hotel&b=Puri~Digha~Bolpur` and check that you see the sample.
 
 **3. Make the sheet.** Sign in to Google Drive with the sending account. Upload `blackwatch-prospects.csv` and open it with Google Sheets.
 
@@ -44,7 +53,7 @@ The Leads tab is your client list:
 
 | Status | Meaning |
 |---|---|
-| Ready | Written, waiting for the business's working hours. Change it to `Skip` to leave someone out. |
+| Ready | Written, waiting for the company's working hours. Change it to `Skip` to leave someone out. |
 | Sent, Followed up | Waiting for an answer. There is one follow-up after four days, then no more. |
 | **INTERESTED** | Wants to talk, asks for a price, or wants to start. Call them. |
 | Replied | Answered something else. Read it. |
@@ -52,17 +61,18 @@ The Leads tab is your client list:
 
 To stop from your phone, change *Mode* on the Settings tab to `PAUSED`.
 
-**What to expect.** In a trial on 98 businesses from the list, 49 had something worth writing about. At 25 emails a day, follow-ups included, about 13 new businesses hear from you each day, so the list lasts more than a year. Published averages for replies to cold email run from [0.5%](https://belkins.io/blog/cold-email-response-rates) to [3.4%](https://instantly.ai/cold-email-benchmark-report-2026) of the businesses written to, which would be roughly 2 to 12 replies a month. Not every reply is a client. Your own numbers are on the Results tab.
+**What to expect.** About one company in six on the list shows proof that it needs this, so the list gives about 1,500 messages. At 25 emails a day, follow-ups included, about 13 new companies hear from you each day, and the list lasts four to five months. Published averages for replies to cold email run from [0.5%](https://belkins.io/blog/cold-email-response-rates) to [3.4%](https://instantly.ai/cold-email-benchmark-report-2026) of the companies written to, which would be roughly 2 to 12 replies a month. Not every reply is a client. Your own numbers are on the Results tab.
 
 ## Rules it follows
 
-- **It only says what it can prove.** Its claims were compared with what a phone browser shows on real websites. Three kinds of claim were wrong too often and were removed. In the last round, on 258 websites it had never seen, all 46 claims that could be checked again were right and 7 could not be checked.
-- **A good website is left alone.** Nobody is contacted without a reason.
+- **It only repeats what a company says about itself.** The message quotes their website ("60+ Dealers") or names the towns of the addresses printed there. In the last three trials, 122 of 704 companies got a message and every claim was compared with the page it came from: 121 were right, and one had a misspelt town, which is fixed. In four, some of the addresses belonged to partners, hospitals or a post box rather than to the company itself. Post boxes no longer count.
+- **Public listings are not proof.** They only suggest where to look. For about half of the companies we checked, their own website did not confirm the "branches" that listings show. Many belong to someone else with the same name.
+- **Companies that already have a system are left alone:** those with a dealer, parent or customer login, an ERP address of their own or well-known school software. So are companies on the stock exchange, international ones, and anyone who asks for no offers.
 - **It only writes where a first email is allowed:** India, the US, Australia, New Zealand, Singapore, and registered companies in the UK. The EU, Canada, the UAE and South Africa need consent first, so businesses there are never contacted. This is a careful reading of the rules, not legal advice.
 - **India's rules change on 13 May 2027**, when the main duties of the data protection act (DPDP) start. The automation reminds you a month before. Ask a lawyer before you carry on after that date.
 - **It protects the account.** It starts with 10 emails a day and adds 5 each week, writes only in working hours, and pauses itself if too many addresses do not work.
-- **No automatic WhatsApp, Instagram or SMS.** [WhatsApp's rules](https://business.whatsapp.com/policy) only let a business write to people who gave their number and agreed to be contacted, and accounts that ignore this get restricted. Instead, every sample has a button that lets the business write to *you* on WhatsApp. After that you may answer there.
-- **Samples are honest.** Each one says it is a sample by BlackWatch and not the official website, collects nothing, and is hidden from search engines.
+- **No automatic WhatsApp, Instagram or SMS.** [WhatsApp's rules](https://business.whatsapp.com/policy) only let a business write to people who gave their number and agreed to be contacted, and accounts that ignore this get restricted. Instead, every sample has a button that lets the company write to *you* on WhatsApp. After that you may answer there.
+- **Samples are honest.** Each one says that it is a sample by BlackWatch and that all numbers are examples. It collects nothing and is hidden from search engines.
 
 ## A new list
 
@@ -71,7 +81,7 @@ pip install duckdb
 python prospects/build_prospects.py --skip blackwatch-prospects.csv --out new.csv
 ```
 
-This took four minutes and 4.4 GB of memory when it was tested. It reads the newest release of [Overture Maps](https://overturemaps.org), which is open data that may be used commercially. Paste the rows below the last one on the Prospects tab. You can add businesses of your own there too: name, kind, city, country and email or website are enough.
+This took about four minutes and 4.5 GB of memory when it was tested. It reads the newest release of [Overture Maps](https://overturemaps.org), which is open data that may be used commercially. Paste the rows below the last one on the Prospects tab. You can add companies of your own there too: name, kind, city, country and website are enough.
 
 Keep these lists private, and never put them in a public repository.
 
@@ -81,7 +91,7 @@ Keep these lists private, and never put them in a public repository.
 npm install
 npm test                                           # runs against a pretend Google, nobody is contacted
 npm run types                                      # checks every Google call against Google's definitions
-node tests/dry-run.js blackwatch-prospects.csv 10  # judges real websites and prints the messages, sends nothing
+node tests/dry-run.js blackwatch-prospects.csv 10  # reads real websites and prints the messages, sends nothing
 ```
 
-After changing what counts as a fault (`ISSUES` in `Code.js`), run the dry run and check by hand that each claim is true. Prices and services are in `KINDS`, `SOFTWARE` and `compose` in `Code.js`, and should match the BlackWatch website.
+After changing what counts as proof (`SIGNS` in `Code.js`), run the dry run and check by hand that each claim is true. Offers and prices are in `OFFERS`, the words for each trade in `KINDS`, and the messages in `compose`. They should match the BlackWatch website.

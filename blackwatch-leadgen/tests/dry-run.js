@@ -1,12 +1,12 @@
 // Runs the real script against real websites and prints what it would send. Nothing is sent: there is no mailbox here.
 //   node tests/dry-run.js blackwatch-prospects.csv 20 [skip]
-// Use it after changing how websites are judged, and check by hand that every claim is true.
+// Use it after changing what counts as proof, and check by hand that every claim is true.
 const fs = require('fs');
 const {spawnSync} = require('child_process');
 const {google} = require('./google.js');
 
 const [file, wanted = '10', skip = '0'] = process.argv.slice(2);
-const parse = line => Array.from(line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)).slice(0, 9).map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'));
+const parse = line => Array.from(line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)).slice(0, 10).map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'));
 
 /** Fetches with curl, one request at a time, and reports failures in the words Google uses. */
 function fetch(url, o = {}) {
