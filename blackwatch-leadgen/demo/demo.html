@@ -184,7 +184,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- What the link says about the company ---------- */
-const q = new URLSearchParams(location.search);
+const q = new URLSearchParams(location.search || location.hash.slice(1)); // the leads page passes them after the #
 const tidy = (s, max) => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const clean = (k, max) => tidy(q.get(k), max);
 const ref = clean('r', 12).replace(/[^\w-]/g, '');
@@ -523,7 +523,7 @@ const PIPE = K.school ? {
 };
 const pipe = {on: new Set(PIPE.src.map(s => s[0])), run: 1};
 function pipelineView() {
-  $('#view').innerHTML = `<section class="band"><div class="wrap"><h1>From every ${K.school ? 'counter' : 'sale'} to one report, with nobody typing</h1><p class="sub">Today these live in different places. Switch one off and see which answer you lose.</p></div></section>
+  $('#view').innerHTML = `<section class="band"><div class="wrap"><h1>${esc(name)}: from every ${K.school ? 'counter' : 'sale'} to one report</h1><p class="sub">Today these live in different places. Switch one off and see which answer you lose.</p></div></section>
   <section class="part"><div class="wrap"><div class="flow" id="flow">
     <div><h2>Where your data is now</h2><ul class="list src" id="src"></ul></div><div class="pipe" aria-hidden="true"></div>
     <div class="tank"><h2>Collected and cleaned</h2><dl id="tank"></dl><button class="btn" id="run">Run tonight's load</button></div><div class="pipe" aria-hidden="true"></div>
@@ -553,7 +553,7 @@ const saas = {who: 0, cart: items.map((_, i) => i < 1 ? 5 : 0), list: names.map(
 if (total > names.length) saas.extra = total - names.length;
 const word = places.length > 2 ? [one, more] : [partner, partners];
 function saasView() {
-  $('#view').innerHTML = `<section class="band"><div class="wrap"><h1>Your own platform for every ${esc(word[0])}</h1><p class="sub">Each ${esc(word[0])} signs in to an account of their own and sees only their own rates and orders. You see all of them.</p>${kpi([['k1', `${word[1]} on the platform`], ['k2', 'orders waiting for you'], ['k3', 'subscriptions a month']])}</div></section>
+  $('#view').innerHTML = `<section class="band"><div class="wrap"><h1>${esc(name)}: every ${esc(word[0])} on one platform</h1><p class="sub">Each ${esc(word[0])} signs in to an account of their own and sees only their own rates and orders. You see all of them.</p>${kpi([['k1', `${word[1]} on the platform`], ['k2', 'orders waiting for you'], ['k3', 'subscriptions a month']])}</div></section>
   <section class="part"><div class="wrap two"><div><h2>Your side</h2><p class="hint">Tap a ${esc(word[0])} to see their screen.</p><ul class="list who" id="who"></ul>
       <form class="add" id="add"><input id="new" maxlength="40" placeholder="Name of a new ${esc(word[0])}" aria-label="Name of a new ${esc(word[0])}"><button class="btn small">Add</button></form>
       <h2 style="margin-top:34px">Orders</h2><ul class="list" id="orders"></ul></div>

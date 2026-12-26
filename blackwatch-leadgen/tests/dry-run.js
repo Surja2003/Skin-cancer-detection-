@@ -5,8 +5,8 @@ const fs = require('fs');
 const {spawnSync} = require('child_process');
 const {google} = require('./google.js');
 
-const [file, wanted = '10', skip = '0'] = process.argv.slice(2);
-const parse = line => Array.from(line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)).slice(0, 10).map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'));
+const cells = line => Array.from(line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)).slice(0, 10).map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'));
+const parse = csv => csv.replace(/^\ufeff/, '').trim().split(/\r?\n/).map(cells);
 
 /** Fetches with curl, one request at a time, and reports failures in the words Google uses. */
 function fetch(url, o = {}) {
@@ -18,10 +18,12 @@ function fetch(url, o = {}) {
   return {code: Number(head.split(' ')[1]), headers, body: text};
 }
 
-const [head, ...rows] = fs.readFileSync(file, 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/).map(parse);
-const w = google({now: new Date().toISOString(), fetch});
-w.addSheet('Prospects', [head, ...rows.slice(Number(skip))]);
-w.run('setUp()');
-w.run('prepare(args[0], Infinity)', [Number(wanted)]);
-const leads = w.sheet('Leads').rows();
-console.log(JSON.stringify({checked: Number(w.props.NEXT_ROW) - 2, requests: w.fetched.length, leads}, null, 1));
+module.exports = {fetch, parse};
+
+if (require.main === module) {
+  const [file, wanted = '10', skip = '0'] = process.argv.slice(2), [head, ...rows] = parse(fs.readFileSync(file, 'utf8')), w = google({now: new Date().toISOString(), fetch});
+  w.addSheet('Prospects', [head, ...rows.slice(Number(skip))]);
+  w.run('setUp()');
+  w.run('prepare(args[0], Infinity)', [Number(wanted)]);
+  console.log(JSON.stringify({checked: Number(w.props.NEXT_ROW) - 2, requests: w.fetched.length, leads: w.sheet('Leads').rows()}, null, 1));
+}

@@ -11,37 +11,56 @@ Finds companies that have outgrown registers and Excel, reads on their own websi
 
 Prices are the ones on the BlackWatch website, and are only mentioned to companies in India.
 
-It runs inside a Google Sheet, so there is no server, no monthly cost and nothing to keep switched on.
+No website is needed or changed. The email carries a picture of the sample, and a call shows the rest.
+
+There are two ways to run it:
+
+1. **Claude sends from your connected Gmail.** Nothing to set up. Claude writes to the next companies on the leads page every day, reads the replies and tells you about them.
+2. **A Google Sheet sends by itself.** Free and independent of Claude, but you set it up once. The steps are below.
 
 | File | What it is |
 |---|---|
-| `Code.js` | The automation. You paste it into the Google Sheet once. |
-| `demo/demo.html` | The sample: an ERP, a data pipeline and a SaaS platform that can be tried out. One page serves every company, because the link carries its name, trade and towns. |
-| `prospects/build_prospects.py` | Makes a new list of companies when you want one. |
-| `blackwatch-prospects.csv` | The first list: 9,481 companies, from all 36 states and union territories of India, the US, Australia, the UK and New Zealand. It is not in this repository, because it holds real contact details. |
+| `prospects/build_prospects.py` | Finds companies: writes `blackwatch-prospects.csv`. |
+| `prospects/qualify.js` | Reads the website of each one and keeps the real leads: writes `leads.json` with contact details, proof, offer and message, the best chances first. |
+| `page/index.html` | The leads page (in Bengali): every lead with its demo, and who was written to and who answered. Kept private on claude.ai. |
+| `send/mail.js` | Builds an email with a picture of the sample that shows the company's name. Sends nothing. |
+| `demo/demo.html` | The sample: an ERP, a data pipeline and a SaaS platform that can be tried out. One page serves every company. |
+| `Code.js` | The rules for what counts as proof, the messages, and the Google Sheet automation. |
 
-## Set it up
+Lists of companies and leads are not in this repository, because they hold real contact details.
+
+## With Claude
+
+```
+python prospects/build_prospects.py                                   # about four minutes
+node prospects/qualify.js blackwatch-prospects.csv page/leads.json 70  # about fifteen minutes for 9,500 companies
+node send/mail.js page/leads.json out "Your Name" L0001 L0002          # emails and pictures for two leads
+```
+
+The leads page is published with `page/index.html`, `page/leads.json` and `demo/demo.html`. Its database holds one document, `state/now`: `sent` (id and date), `replies` (id, date, kind, words) and `skip` (id).
+
+Rules for every sending day: only leads that are not in `sent` or `skip`, from the top of the page; never someone you already exchanged emails with; 10 a day at first and never more than 25; Monday to Saturday between 10 am and 5 pm Indian time; companies abroad only once a postal address is in the signature. A "stop" or a plain "no" ends it for good. There is one follow-up after four days.
+
+## With a Google Sheet
 
 **1. Choose the Gmail account that will send.** Do not use technologiesblackwatch@gmail.com. Google advises against writing to people who did not sign up, and it can block an account when too many people mark its mail as spam. You do not want to lose your main address that way. The best choice is a Google Workspace mailbox on blackwatchtechnologies.in (the domain has no mailbox today). A separate Gmail account that has been in normal use for a few weeks also works.
 
-**2. Publish the sample page.** Copy `demo/demo.html` into the `public/` folder of the BlackWatch website repository and push. Then open
-`https://www.blackwatchtechnologies.in/demo.html?n=Example+Hotels&k=hotel&b=Puri~Digha~Bolpur` and check that you see the sample.
+**2. Make the sheet.** Sign in to Google Drive with the sending account. Upload `blackwatch-prospects.csv` and open it with Google Sheets.
 
-**3. Make the sheet.** Sign in to Google Drive with the sending account. Upload `blackwatch-prospects.csv` and open it with Google Sheets.
+**3. Add the script.** In the sheet choose Extensions, then Apps Script. Delete what is there, paste all of `Code.js` and save. Next to *Services* on the left press **+**, pick *Gmail API* and press *Add*. Go back to the sheet and reload it. A **BlackWatch** menu appears.
 
-**4. Add the script.** In the sheet choose Extensions, then Apps Script. Delete what is there, paste all of `Code.js` and save. Next to *Services* on the left press **+**, pick *Gmail API* and press *Add*. Go back to the sheet and reload it. A **BlackWatch** menu appears.
+**4. Choose BlackWatch, then "1. Set up this sheet".** Google asks for permission and says it has not verified the app. That is normal for a script you added yourself: choose *Advanced*, then *Go to ... (unsafe)*, then *Allow*. If nothing happens after that, choose the menu item again.
 
-**5. Choose BlackWatch, then "1. Set up this sheet".** Google asks for permission and says it has not verified the app. That is normal for a script you added yourself: choose *Advanced*, then *Go to ... (unsafe)*, then *Allow*. If nothing happens after that, choose the menu item again.
+**5. Fill in the yellow cells** on the Settings tab: your name, a postal address, and the email address for alerts.
 
-**6. Fill in the yellow cells** on the Settings tab: your name, a postal address, and the email address for alerts.
+**6. Choose "2. Prepare 10 messages to look at".** Nothing is sent. Read them on the Leads tab.
 
-**7. Choose "2. Prepare 10 messages to look at".** Nothing is sent. Read them on the Leads tab and open a few samples.
+**7. Choose "3. Send me one as a test"** and look at it on your phone.
 
-**8. Choose "3. Send me one as a test"** and look at it on your phone.
+**8. Choose "4. Go live".** It checks everything once more and asks before it starts. From then on it runs by itself.
 
-**9. Choose "4. Go live".** It checks everything once more and asks before it starts. From then on it runs by itself.
-
-Two extras in the same menu:
+Three extras:
+- **A link to the sample.** If you ever publish `demo/demo.html` somewhere, put its address next to *Demo page* on the Settings tab. Every message then links to it.
 - **Get alerts on Telegram** sends the alerts to your phone as well.
 - **Let Claude help write and read** adds a more personal first paragraph and suggests answers to replies. It needs an API key from platform.claude.com, which is billed per use. Everything works without it.
 
@@ -61,11 +80,11 @@ The Leads tab is your client list:
 
 To stop from your phone, change *Mode* on the Settings tab to `PAUSED`.
 
-**What to expect.** About one company in six on the list shows proof that it needs this, so the list gives about 1,500 messages. At 25 emails a day, follow-ups included, about 13 new companies hear from you each day, and the list lasts four to five months. Published averages for replies to cold email run from [0.5%](https://belkins.io/blog/cold-email-response-rates) to [3.4%](https://instantly.ai/cold-email-benchmark-report-2026) of the companies written to, which would be roughly 2 to 12 replies a month. Not every reply is a client. Your own numbers are on the Results tab.
+**What to expect.** The first list of 9,481 companies gave 1,600 leads, 1,134 of them in India. At 25 emails a day, follow-ups included, about 13 new companies hear from you each day, so they last four to five months. Published averages for replies to cold email run from [0.5%](https://belkins.io/blog/cold-email-response-rates) to [3.4%](https://instantly.ai/cold-email-benchmark-report-2026) of the companies written to, which would be roughly 2 to 12 replies a month. Not every reply is a client. Your own numbers are on the Results tab.
 
 ## Rules it follows
 
-- **It only repeats what a company says about itself.** The message quotes their website ("60+ Dealers") or names the towns of the addresses printed there. In the last three trials, 122 of 704 companies got a message and every claim was compared with the page it came from: 121 were right, and one had a misspelt town, which is fixed. In four, some of the addresses belonged to partners, hospitals or a post box rather than to the company itself. Post boxes no longer count.
+- **It only repeats what a company says about itself.** The message quotes their website ("60+ Dealers") or names the towns of the addresses printed there. For the first list, 70 leads were compared with their website by hand: 67 were right, two websites did not open, and one was wrong (delivery areas taken for addresses), which is fixed.
 - **Public listings are not proof.** They only suggest where to look. For about half of the companies we checked, their own website did not confirm the "branches" that listings show. Many belong to someone else with the same name.
 - **Companies that already have a system are left alone:** those with a dealer, parent or customer login, an ERP address of their own or well-known school software. So are companies on the stock exchange, international ones, and anyone who asks for no offers.
 - **It only writes where a first email is allowed:** India, the US, Australia, New Zealand, Singapore, and registered companies in the UK. The EU, Canada, the UAE and South Africa need consent first, so businesses there are never contacted. This is a careful reading of the rules, not legal advice.

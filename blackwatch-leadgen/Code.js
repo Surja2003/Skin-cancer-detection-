@@ -23,7 +23,7 @@ const SETTINGS = [ // name, starting value, what it does
   ['Alerts go to', '', 'Your own email address. You hear here the moment someone is interested.'],
   ['Most emails a day', 25, 'Starts at 10 a day and adds 5 each week up to this number. More than 50 puts a Gmail account at risk.'],
   ['Countries', 'IN, US, GB, AU, NZ, SG', 'Where to look for clients. Other countries need consent before the first email, so they are never contacted.'],
-  ['Demo page', 'https://www.blackwatchtechnologies.in/demo.html', 'The address where demo.html is published. Any web host will do.'],
+  ['Demo page', '', 'Optional. If demo.html is published somewhere, put its address here and every message links to the sample. Left empty, the message offers to show it in a call.'],
   ['Business', 'BlackWatch Technologies', 'Your business name, as signed.'],
   ['Phone', '+91 89183 68960', 'Shown in the signature.'],
   ['Website', 'blackwatchtechnologies.in', 'Shown in the signature.'],
@@ -125,6 +125,9 @@ const SIGNS = {
   online: [4, s => `Online shop at ${s.domain}`, s => `You also sell online at ${s.domain}.`],
 };
 
+/* Existing clients never get a cold email. */
+const CLIENTS = ['blackwatchtechnologies.in', 'hotelkhoai.co.in', 'kalikaresturant.co.in', 'jaimaambe.in', 'hzitcompany.com'];
+
 const COLUMNS = ['Status', 'Business', 'Type', 'City', 'Region', 'Country', 'Why them', 'We offer', 'Score', 'Sample', 'Email', 'Phone', 'Website',
   'Prepared', 'Sent', 'Followed up', 'Replied', 'They said', 'Ref', 'Thread', 'Time zone', 'Subject', 'Message'];
 const PROSPECT_COLUMNS = ['name', 'kind', 'city', 'region', 'country', 'email', 'phone', 'website', 'tz', 'places'];
@@ -191,9 +194,7 @@ function setUp() {
   if (!tab('Do not contact')) {
     const s = book.insertSheet('Do not contact');
     s.getRange(1, 1, 1, 3).setValues([['Email or domain', 'Why', 'Since']]).setFontWeight('bold');
-    // Existing clients never get a cold email.
-    const own = ['blackwatchtechnologies.in', 'hotelkhoai.co.in', 'kalikaresturant.co.in', 'jaimaambe.in', 'hzitcompany.com'];
-    s.getRange(2, 1, own.length, 3).setValues(own.map(d => [d, 'Existing client', new Date()]));
+    s.getRange(2, 1, CLIENTS.length, 3).setValues(CLIENTS.map(d => [d, 'Existing client', new Date()]));
     s.setColumnWidth(1, 260);
   }
   if (!tab('Log')) book.insertSheet('Log').getRange(1, 1, 1, 2).setValues([['When', 'What happened']]).setFontWeight('bold');
@@ -223,8 +224,8 @@ const missing = () => ['Your name', 'Postal address', 'Alerts go to'].filter(k =
 function goLive() {
   if (missing()) return say(`Fill in these cells on the Settings tab first: ${missing()}.`);
   if (typeof Gmail === 'undefined') return say(GMAIL_OFF);
-  const page = openPage(setting('Demo page'));
-  if (page.code !== 200 || !/Sample by BlackWatch/.test(page.html)) return say(`The sample page does not open at ${setting('Demo page')}. Publish demo.html there first, or correct the address on the Settings tab.`);
+  const page = setting('Demo page') ? openPage(setting('Demo page')) : null;
+  if (page && (page.code !== 200 || !/Sample by BlackWatch/.test(page.html))) return say(`The sample page does not open at ${setting('Demo page')}. Publish demo.html there first, or correct the address on the Settings tab.`);
   const from = Gmail.Users.getProfile('me').emailAddress, ui = SpreadsheetApp.getUi();
   const answer = ui.alert('Go live?', `Emails will go out from ${from}, up to 10 a day at first and ${setting('Most emails a day')} later, without asking you again. You can pause at any time.`, ui.ButtonSet.YES_NO);
   if (answer !== ui.Button.YES) return;
@@ -380,7 +381,7 @@ function inspect(p) {
   if (HAS_SYSTEM.test(text) || HAS_SYSTEM_LINK.test(html)) return {skip: 'already has a system'};
 
   const kind = tradeOf(p, text.slice(0, 6000)), net = networkIn(text), invite = text.match(INVITES), branches = text.match(BRANCHES) || text.match(STORES) || p.country === 'IN' && text.match(SECOND_UNIT), several = towns.length > 1;
-  if (LARGE.test(text) || /\bInvestors\b/.test(text) || (html.match(/hreflang=/gi) || []).length > 10 || towns.length > 40 || net && net.number > 300) return {skip: 'too big, will have an ERP'};
+  if (LARGE.test(text) || /\bInvestors?\b/.test(text) || (html.match(/hreflang=/gi) || []).length > 10 || towns.length > 40 || net && net.number > 300) return {skip: 'too big, will have an ERP'};
   if (net) found.signs.push(net);
   if (several) found.signs.push({id: 'addresses', list: towns.length < 6 ? inWords(towns) : `${towns.slice(0, 4).join(', ')} and ${towns.length - 4} more places`});
   if (invite) found.signs.push({id: 'invites', quote: invite[0].replace(/\s+/g, ' ')});
@@ -389,7 +390,7 @@ function inspect(p) {
   if (GOODS.includes(kind) && sells(html) && (several || net || branches)) found.signs.push({id: 'online', domain});
   if (/https?:\/\/(docs\.google\.com\/forms|forms\.gle)\//i.test(html)) found.signs.push({id: 'form'});
   found.signs.sort((a, b) => SIGNS[b.id][0] - SIGNS[a.id][0]);
-  return Object.assign(found, {kind, domain, emails: emailsOn(html), text: text.slice(0, 3000), company: COMPANY.test(text), places: several ? towns : found.places, count: Math.max(several ? towns.length : 0, net && net.id === 'network' ? net.number : 0),
+  return Object.assign(found, {kind, domain, big: /\bCSR\b|\bBoard of Directors?\b/.test(text), emails: emailsOn(html), text: text.slice(0, 3000), company: COMPANY.test(text), places: several ? towns : found.places, count: Math.max(several ? towns.length : 0, net && net.id === 'network' ? net.number : 0),
     colour: ((metaOf(html, 'theme-color') || '').match(/^#([0-9a-f]{6})$/i) || [])[1] || ''});
 }
 
@@ -427,10 +428,15 @@ function networkIn(text) {
  * A town that is only mentioned proves nothing: it may be a delivery area, a customer or the way to the airport.
  */
 function addressesIn(text, country, listed) {
-  const found = new Map(), other = Object.keys(OTHER_NAMES);
+  const found = new Map(), other = Object.keys(OTHER_NAMES), room = country === 'US' || country === 'AU' ? 4 : 20;
+  let end = -99, before = '', last = '';
   for (const m of text.matchAll(CODES[country] || /$^/g)) {
     if (/copyright|©|since|reserved/i.test(text.slice(Math.max(0, m.index - 12), m.index + m[0].length))) continue; // "QLD 2026" is also a year
-    const code = m[0].replace(/^.*[\s,|](?=\d+$)/, '').replace(/ /g, '');
+    const code = m[0].replace(/^.*[\s,|](?=\d+$)/, '').replace(/ /g, ''), list = m.index - end < room && code !== last;
+    end = m.index + m[0].length;
+    last = code;
+    if (list) { found.delete(before); before = ''; continue; } // "Kolkata (700001), Howrah (711101)" has no streets: a list of delivery areas
+    before = '';
     if (found.has(code) || NOT_THEIRS.test(text.slice(Math.max(0, m.index - 110), m.index)) || POST_BOX.test(text.slice(Math.max(0, m.index - 50), m.index))) continue; // one code is one place, however it is spelled
     let town = '';
     if (country === 'US' || country === 'AU') town = townBefore(m[1], listed, text.slice(Math.max(0, m.index - 24), m.index));
@@ -440,7 +446,7 @@ function addressesIn(text, country, listed) {
       const near = names.length ? [...before.matchAll(new RegExp('\\b(' + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi'))].pop() : null;
       if (near && (country !== 'NZ' || near.index + near[0].length > before.length - 4)) town = OTHER_NAMES[near[1].toLowerCase()] || names.find(n => n.toLowerCase() === near[1].toLowerCase());
     }
-    if (town.length > 2) found.set(code, tidy(town));
+    if (town.length > 2) { found.set(code, tidy(town)); before = code; }
   }
   const towns = [...new Set(found.values())];
   return towns.filter(t => !towns.some(o => o !== t && (country === 'IN' ? t.startsWith(o + ' ') : t.endsWith(' ' + o)))); // "Noida West" is Noida, but Greater Noida is not
@@ -631,8 +637,13 @@ const COMMON = /^(hotels?|resorts?|guest|house|lodge|residency|palace|restaurant
 /* ============================== 5. The sample and the message ============================== */
 
 function sampleLink(lead, found, view) {
+  return setting('Demo page') ? setting('Demo page') + '?' + sampleQuery(lead, found, view) : '';
+}
+
+/** What demo.html needs to know to show itself as this company's own. */
+function sampleQuery(lead, found, view) {
   const q = {n: lead.Business, k: lead.Type, b: found.places.slice(0, 4).join('~'), m: found.count > Math.min(found.places.length, 4) ? found.count : found.signs.some(s => s.id === 'branches') ? 'all' : '', t: found.colour, o: lead.Country === 'IN' ? '' : lead.Country, v: view === 'erp' ? '' : view, r: lead.Ref};
-  return setting('Demo page') + '?' + Object.keys(q).filter(k => q[k]).map(k => k + '=' + encodeURIComponent(q[k]).replace(/%20/g, '+')).join('&');
+  return Object.keys(q).filter(k => q[k]).map(k => k + '=' + encodeURIComponent(q[k]).replace(/%20/g, '+')).join('&');
 }
 
 function compose(lead, found, offer) {
@@ -642,19 +653,21 @@ function compose(lead, found, offer) {
   const facts = shown.slice(0, 2).map((s, i) => SIGNS[s.id][2](s).replace(/^Your website/, i ? 'It also' : 'Your website')).join(' ');
   const all = `all your ${places}`, towns = found.places, area = towns.length < 2 ? all : towns.length < 4 ? inWords(towns) : `${towns[0]}, ${towns[1]} and ${towns.length - 2} more places`;
   const together = `When every ${place} keeps its own ${loose}, nobody sees the whole picture until someone adds it up.`, tabs = `the data pipeline behind it and a SaaS platform with a login for every ${partner}`;
+  const open = (withLink, without) => link ? `${withLink}:\n${link}` : `${without}.`, off = open('Switch a source off and see which answer you lose', 'Switch a source off in it and you see which answer you lose');
   const text = {
-    erp: [`one ERP for ${area}`, together, `I made a working sample of one ERP for ${all}, with your name on it. Make a bill${first ? ' in ' + first : ''} and watch the stock, the credit and the owner's evening report change:\n${link}`, tabs],
-    school: [`one school ERP for ${area}`, together, `I made a working sample of one school ERP for ${all}, with your name on it. Mark a student absent${first ? ' in ' + first : ''} and watch the parent message and the office report change:\n${link}`, tabs],
+    erp: [`one ERP for ${area}`, together, `I made a working sample of one ERP for ${all}, with your name on it. ${open(`Make a bill${first ? ' in ' + first : ''} and watch the stock, the credit and the owner's evening report change`, `In it you can make a bill${first ? ' in ' + first : ''} and watch the stock, the credit and the owner's evening report change`)}`, tabs],
+    school: [`one school ERP for ${area}`, together, `I made a working sample of one school ERP for ${all}, with your name on it. ${open(`Mark a student absent${first ? ' in ' + first : ''} and watch the parent message and the office report change`, `In it you can mark a student absent${first ? ' in ' + first : ''} and watch the parent message and the office report change`)}`, tabs],
     pipeline: has('online')
-      ? ['shop and online sales in one report', `Online orders, ${place} bills and bank payments then usually sit in separate files that someone joins by hand.`, `I made a working sample that collects them every night and sends the owner one report. Switch a source off and see which answer you lose:\n${link}`, 'the ERP and a SaaS platform of your own']
-      : ['no more copying from Google Forms', 'Those answers then usually have to be copied into the next file by hand.', `I made a working sample that collects forms, bills and bank payments every night and sends the owner one report. Switch a source off and see which answer you lose:\n${link}`, 'the ERP and a SaaS platform of your own'],
+      ? ['shop and online sales in one report', `Online orders, ${place} bills and bank payments then usually sit in separate files that someone joins by hand.`, `I made a working sample that collects them every night and sends the owner one report. ${off}`, 'the ERP and a SaaS platform of your own']
+      : ['no more copying from Google Forms', 'Those answers then usually have to be copied into the next file by hand.', `I made a working sample that collects forms, bills and bank payments every night and sends the owner one report. ${off}`, 'the ERP and a SaaS platform of your own'],
     saas: [`a login for every ${who}`, network ? `With a growing network of ${partners}, orders, rates and dues usually end up in calls and messages.` : `With that many ${places}, each one needs a login of its own, and you need to see all of them at once.`,
-      `I made a working sample of a platform of your own, with your name on it. Every ${who} signs in and sees only their own account, and you see all of them on one screen. Add a ${who} and place an order to try it:\n${link}`, 'the ERP and the data pipeline behind it'],
+      `I made a working sample of a platform of your own, with your name on it. Every ${who} signs in and sees only their own account, and you see all of them on one screen. ${open(`Add a ${who} and place an order to try it`, `In it you can add a ${who}, place an order and approve it`)}`, 'the ERP and the data pipeline behind it'],
   }[offer];
   if (lead.Business.length + text[0].length > 75) text[0] = text[0].replace(area, all);
-  const parts = ['Hello,', openingByClaude(lead, found, `${facts} ${text[1]}`) || `${facts} ${text[1]}`, text[2], `The other tabs show ${text[3]}.`,
+  const parts = ['Hello,', openingByClaude(lead, found, `${facts} ${text[1]}`) || `${facts} ${text[1]}`, text[2], `${link ? 'The other tabs show' : 'The same sample also shows'} ${text[3]}.`,
     [lead.Country === 'IN' ? price : '', 'You see a free demo and get a fixed quote before you pay anything.', proof].filter(Boolean).join(' '),
-    'Would a 10 minute call this week suit you? ' + (chat ? 'Reply with a time, or use the WhatsApp button on the sample.' : 'Just reply with a time.')];
+    link ? 'Would a 10 minute call this week suit you? ' + (chat ? 'Reply with a time, or use the WhatsApp button on the sample.' : 'Just reply with a time.')
+      : 'Can I show it to you in a 10 minute call this week? ' + (chat ? `Reply with a time, or call or WhatsApp me on ${setting('Phone')}.` : 'Just reply with a time.')];
   return {Subject: `${lead.Business}: ${text[0]}`, Message: parts.join('\n\n')};
 }
 
@@ -665,7 +678,7 @@ function signature() {
 }
 
 const messageOf = lead => tab('Leads').getRange(rowOf(lead), col('Message')).getValue() + '\n\n' + signature();
-const followUp = lead => `Hello,\n\nDid you get a chance to try the working sample I made for ${lead.Business}?\n${lead.Sample}\n\nIf this is not the right time, just say so and I will leave it there. If it could be useful, I can walk you through it in 10 minutes. Which day suits you?\n\n${signature()}`;
+const followUp = lead => `Hello,\n\n${lead.Sample ? `Did you get a chance to try the working sample I made for ${lead.Business}?\n${lead.Sample}` : `I wrote to you about the working sample I made for ${lead.Business}. Did you get a chance to read it?`}\n\nIf this is not the right time, just say so and I will leave it there. If it could be useful, I can walk you through it in 10 minutes. Which day suits you?\n\n${signature()}`;
 
 /* ============================== 6. Sending ============================== */
 
@@ -756,7 +769,7 @@ function asHtml(text) {
   const safe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const [body, foot] = [text.slice(0, text.lastIndexOf('\n\n')), text.slice(text.lastIndexOf('\n\n') + 2)];
   const demo = setting('Demo page');
-  const link = s => safe(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}">${u.startsWith(safe(demo)) ? 'Open your sample' : u}</a>`).replace(/\n/g, '<br>');
+  const link = s => safe(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}">${demo && u.startsWith(safe(demo)) ? 'Open your sample' : u}</a>`).replace(/\n/g, '<br>');
   return `<div style="font:15px/1.55 Arial,sans-serif;color:#202124;max-width:600px">${body.split('\n\n').map(p => `<p style="margin:0 0 15px">${link(p)}</p>`).join('')}<p style="margin:20px 0 0;font-size:12px;color:#5f6368">${link(foot)}</p></div>`;
 }
 
@@ -815,7 +828,7 @@ function receive(lead, mail, from) {
     mind.answer ? `You could answer:\n${mind.answer}` : '',
     `Answer: https://mail.google.com/mail/u/0/#all/${thread.getId()}`,
     phone ? `Call: +${phone}\nWhatsApp: https://wa.me/${phone}` : '',
-    `Their sample: ${lead.Sample}`,
+    lead.Sample ? `Their sample: ${lead.Sample}` : '',
     `We offered: ${lead['We offer']}. Why: ${lead['Why them']}`,
   ].filter(Boolean).join('\n\n'));
 }

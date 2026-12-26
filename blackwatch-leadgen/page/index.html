@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlackWatch লিডস</title>
+<meta name="claude:search" content="BlackWatch Technologies sales leads in Bengali: a searchable list of companies that need an ERP, a data pipeline or a SaaS platform. Each card shows contact details, what the company needs, how that is known, the offer, the full message and a demo with the company's name on it. Also a mini CRM that shows who was messaged and who answered. Violet and dark ink, made for a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2fb,#100e18);--card:light-dark(#fff,#1c1929);--ink:light-dark(#1a1726,#f2f0fa);--soft:light-dark(#5b5670,#aaa4c2);--line:light-dark(#e2def0,#322d47);--bw:#6d4aec;--link:light-dark(#5a37d8,#b5a2ff);--night:#1a1726;--hot:#ffcf4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+header{background:var(--night);color:#fff;padding:26px 0 20px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800;margin:0}
+header p{margin:10px 0 20px;color:#cfc9e4;max-width:56ch}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tabs button{border:0;border-radius:14px;background:#2b2640;color:#fff;padding:12px 4px 9px;line-height:1.2;font-size:14px}
+.tabs b{display:block;font-size:clamp(17px,5vw,34px);line-height:1.1;font-weight:700}
+.tabs [aria-pressed=true]{background:var(--bw)}
+.find{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.find input{grid-column:1/-1}
+.find input,.find select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}
+#note{margin:2px 0 12px;color:var(--soft);font-size:15px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;align-items:start}
+article{background:var(--card);border-radius:18px;padding:18px 18px 14px}
+article.hot{box-shadow:0 0 0 3px var(--hot)}
+h2{font-size:21px;line-height:1.2;font-weight:700;margin:0;overflow-wrap:anywhere}
+.where{color:var(--soft);font-size:15px;margin:3px 0 10px}
+.state{float:right;margin:2px 0 4px 10px;border-radius:99px;padding:2px 11px;font-size:13.5px;font-weight:600;background:light-dark(#ebe6fd,#352c5c);color:light-dark(#4a2fb0,#d3c8ff)}
+.state.hot{background:var(--hot);color:#3a2a00}.state.off{background:var(--line);color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px}
+dt{color:var(--soft);font-size:15px}dd{margin:0;overflow-wrap:anywhere}
+dd.offer{font-weight:600}
+blockquote{margin:12px 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d1,#3b3113);white-space:pre-wrap;overflow-wrap:anywhere}
+.do{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.do>*{min-height:44px;display:inline-flex;align-items:center;border-radius:12px;padding:0 14px;font-size:16px;font-weight:600;border:1.5px solid var(--line);background:none;text-decoration:none;color:var(--ink)}
+.do .main{background:var(--bw);border-color:var(--bw);color:#fff}
+.mail{margin-top:14px;border-top:1.5px solid var(--line);padding-top:12px}
+.mail pre{font:inherit;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
+.mail b{display:block}
+.end{text-align:center;padding:26px 0 60px}
+.end button{height:50px;border-radius:14px;border:0;background:var(--night);color:#fff;padding:0 24px;font-weight:600;margin:4px}
+:root[data-theme=dark] .end button{background:#352c5c}
+#show{position:fixed;inset:0;z-index:9;background:var(--night);display:grid;grid-template-rows:auto 1fr}
+#show[hidden]{display:none}
+#show div{display:flex;align-items:center;gap:12px;color:#fff;padding:8px 8px 8px 16px}
+#show b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#show button{min-height:44px;border:0;border-radius:12px;background:var(--bw);color:#fff;padding:0 18px;font-weight:600}
+iframe{border:0;width:100%;height:100%;background:#fff}
+a{color:var(--link)}
+@media(min-width:760px){.find{grid-template-columns:2fr 1fr 1fr}.find input{grid-column:auto}.tabs{max-width:720px}.tabs button{padding:14px 8px 11px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>BlackWatch লিডস</h1>
+  <p>এই কোম্পানিগুলোর ERP, ডেটা পাইপলাইন বা SaaS দরকার। কাকে মেসেজ গেছে আর কে উত্তর দিয়েছে, সব এখানে।</p>
+  <div class="tabs" id="tabs"></div>
+</div></header>
+<main class="wrap">
+  <div class="find"><input id="q" type="search" placeholder="নাম, শহর বা কাজ লিখে খোঁজো" aria-label="খোঁজো"><select id="state" aria-label="রাজ্য"><option value="">সব রাজ্য</option></select><select id="offer" aria-label="অফার"><option value="">সব অফার</option></select></div>
+  <p id="note">লিড আনছি…</p>
+  <div id="list"></div>
+  <div class="end"><button id="more" hidden></button><button id="save" hidden>Excel ফাইল নামাও</button></div>
+</main>
+<div id="show" hidden role="dialog" aria-label="ডেমো"><div><b></b><button>বন্ধ করো</button></div></div>
+<script>
+{
+const $ = s => document.querySelector(s), bn = n => n.toLocaleString('bn-IN'), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const WORK = {factory: 'কারখানা', distributor: 'ডিস্ট্রিবিউটর', pharmacy: 'ওষুধের দোকান', hardware: 'হার্ডওয়্যার', grocery: 'মুদি ও খাবার', fashion: 'জামাকাপড়', electronics: 'ইলেকট্রনিক্স', furniture: 'আসবাব', shop: 'দোকান', restaurant: 'রেস্তোরাঁ', hotel: 'হোটেল', clinic: 'ক্লিনিক ও হাসপাতাল', salon: 'স্যালন', gym: 'জিম', auto: 'গাড়ির কাজ', logistics: 'লজিস্টিকস', travel: 'ট্রাভেল', service: 'সার্ভিস', school: 'স্কুল', coaching: 'কোচিং ও ইনস্টিটিউট'};
+const LAND = {US: 'আমেরিকা', AU: 'অস্ট্রেলিয়া', GB: 'ব্রিটেন', NZ: 'নিউজিল্যান্ড'};
+const TABS = [['all', 'সব'], ['left', 'বাকি'], ['sent', 'মেসেজ গেছে'], ['reply', 'উত্তর'], ['hot', 'আগ্রহী']];
+const KIND = {left: 'বাকি', skip: 'বাদ', sent: 'মেসেজ গেছে', hot: 'আগ্রহী', other: 'উত্তর এসেছে', no: 'না বলেছে', bounced: 'মেইল পৌঁছায়নি'};
+let leads = [], S = {sent: {}, replies: {}, skip: {}}, db = null, tab = 'all', shown = 30, open = new Set();
+
+/** What their own website says, and what follows from it. */
+const PROOF = {addresses: l => `${bn(l.towns.length)}টা শহরে ঠিকানা: ${l.towns.slice(0, 4).join(', ')}${l.towns.length > 4 ? ` আর ${bn(l.towns.length - 4)}টা` : ''}`, partners: (l, s) => `লেখা আছে “${s.quote}”`, network: (l, s) => `লেখা আছে “${s.quote}”`, branches: (l, s) => `লেখা আছে “${s.quote}”`, invites: (l, s) => `নতুন পার্টনার খুঁজছে: “${s.quote}”`, form: () => 'Google Form দিয়ে তথ্য নেয়', online: () => 'অনলাইনেও বিক্রি করে'};
+const NEED = {'ERP setup': () => 'সব শাখার বিল আর স্টক এক জায়গায়', 'School ERP': () => 'সব শাখার হাজিরা, ফি আর মার্কস এক জায়গায়', 'SaaS platform': l => l.signs.some(s => s.id === 'partners' || s.id === 'invites') ? 'প্রত্যেক ডিলার বা পার্টনারের আলাদা লগইন' : 'প্রত্যেক শাখার আলাদা লগইন, সব হিসাব এক জায়গায়', 'Data pipeline': l => l.signs.some(s => s.id === 'online') ? 'দোকান আর অনলাইন বিক্রির এক রিপোর্ট' : 'ফর্ম আর বিলের তথ্য নিজে থেকে এক রিপোর্টে'};
+
+/** One word for where a lead stands. A reply counts more than a sent message. */
+const stand = l => S.replies?.[l.id] ? S.replies[l.id].kind || 'other' : S.sent?.[l.id] ? 'sent' : S.skip?.[l.id] ? 'skip' : 'left';
+const inTab = (l, t) => { const s = stand(l); return t === 'all' || t === s || t === 'sent' && Boolean(S.sent?.[l.id]) || t === 'reply' && Boolean(S.replies?.[l.id]); };
+const day = d => new Date(d + 'T12:00').toLocaleDateString('bn-IN', {day: 'numeric', month: 'long'});
+
+function card(l) {
+  const s = stand(l), a = el('article', s === 'hot' ? 'hot' : ''), dl = el('dl'), act = el('div', 'do'), reply = S.replies?.[l.id];
+  a.append(el('span', 'state' + (s === 'hot' ? ' hot' : ['skip', 'no', 'bounced'].includes(s) ? ' off' : ''), KIND[s] + (s === 'sent' ? ', ' + day(S.sent[l.id]) : '')), el('h2', '', l.name), el('p', 'where', `${WORK[l.type] || 'সার্ভিস'}, ${l.city}${l.country === 'IN' ? `, ${l.state}` : `, ${LAND[l.country]}`}`));
+  if (reply?.text) a.append(el('blockquote', '', reply.text));
+  for (const [k, v, c] of [['দরকার', l.need], ['ওদের সাইটে', l.proof], ['অফার', `${l.offer}, ${l.price} থেকে`, 'offer']]) dl.append(el('dt', '', k), el('dd', c, v));
+  const demo = el('button', 'main', 'ডেমো'), mail = el('button', '', 'মেসেজ'), call = el('a', '', '+' + l.phone.replace(/^(91)(\d{5})/, '$1 $2 '));
+  call.href = 'tel:+' + l.phone;
+  demo.onclick = () => showDemo(l);
+  mail.onclick = () => { open.has(l.id) ? open.delete(l.id) : open.add(l.id); a.replaceWith(card(l)); };
+  mail.setAttribute('aria-expanded', open.has(l.id));
+  act.append(demo, mail);
+  if (l.phone) act.append(call);
+  a.append(dl, act);
+  if (open.has(l.id)) {
+    const m = el('div', 'mail'), web = el('a', '', l.site), copy = el('button', '', 'মেসেজ কপি করো'), line = (k, v) => { const p = el('div'); p.append(k + ': ', v); return p; }, row = el('div', 'do');
+    web.href = 'https://' + l.site; web.target = '_blank'; web.rel = 'noopener';
+    copy.onclick = () => navigator.clipboard.writeText(l.message).then(() => { copy.textContent = 'কপি হয়েছে'; }, () => { copy.textContent = 'কপি করা গেল না'; });
+    row.append(copy);
+    if (db && (s === 'left' || s === 'skip')) { const drop = el('button', '', s === 'skip' ? 'আবার তালিকায় আনো' : 'এদের পাঠিও না'); drop.onclick = () => skip(l, s !== 'skip'); row.append(drop); }
+    m.append(line('ইমেল', l.email), line('ওয়েবসাইট', web), el('b', '', l.subject), el('pre', '', l.message), row);
+    a.append(m);
+  }
+  return a;
+}
+
+function chosen() {
+  const words = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean), st = $('#state').value, of = $('#offer').value;
+  const hit = leads.filter(l => inTab(l, tab) && (!st || (l.country === 'IN' ? l.state : 'বিদেশ') === st) && (!of || l.offer === of) && words.every(w => l.find.includes(w)));
+  const first = l => ({hot: 0, other: 1}[stand(l)] ?? 2);
+  return hit.sort((a, b) => first(a) - first(b) || a.no - b.no);
+}
+
+function draw() {
+  $('#tabs').replaceChildren(...TABS.map(([id, name]) => { const b = el('button'); b.setAttribute('aria-pressed', id === tab); b.append(el('b', '', bn(leads.filter(l => inTab(l, id)).length)), name); b.onclick = () => { tab = id; shown = 30; draw(); }; return b; }));
+  const list = chosen(), sent = Object.keys(S.sent || {}).length;
+  $('#list').replaceChildren(...list.slice(0, shown).map(card));
+  $('#note').textContent = !list.length ? 'এমন কোনো লিড নেই।' : tab === 'all' || tab === 'left' ? `${bn(list.length)}টা লিড। ${sent ? 'মেসেজ ওপর থেকে নিচে, এই ক্রমেই যাচ্ছে।' : 'এখনো কাউকে মেসেজ পাঠানো হয়নি। পাঠানো শুরু হলে এই ক্রমেই যাবে।'}` : `${bn(list.length)}টা লিড`;
+  $('#more').hidden = list.length <= shown;
+  $('#more').textContent = `আরও ${bn(Math.min(30, list.length - shown))}টা দেখাও`;
+}
+
+async function skip(l, off) {
+  S = {...S, skip: {...S.skip, [l.id]: off}};
+  draw();
+  try { await db.doc('state/now').update({skip: {[l.id]: off}}); } catch (e) { S.skip = {...S.skip, [l.id]: !off}; draw(); $('#note').textContent = 'সেভ করা গেল না। একটু পরে আবার চেষ্টা করো।'; }
+}
+
+function showDemo(l) {
+  const box = $('#show'), f = el('iframe');
+  f.title = 'ডেমো'; f.src = 'demo.html#' + l.sample;
+  box.querySelector('b').textContent = l.name;
+  box.querySelector('iframe')?.remove();
+  box.append(f); box.hidden = false; box.querySelector('button').focus();
+}
+const closeDemo = () => { $('#show').hidden = true; $('#show iframe')?.remove(); };
+$('#show button').onclick = closeDemo;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
+$('#more').onclick = () => { shown += 30; draw(); };
+for (const id of ['#q', '#state', '#offer']) $(id).addEventListener('input', () => { shown = 30; draw(); });
+
+async function start() {
+  try {
+    leads = await (await fetch('leads.json')).json();
+  } catch (e) { $('#note').textContent = 'লিড আনা গেল না। ইন্টারনেট দেখে পেজটা আবার খোলো।'; return; }
+  leads.forEach((l, i) => { l.no = i; l.proof = l.signs.map(s => PROOF[s.id](l, s)).join('; '); l.need = NEED[l.offer](l); l.find = [l.name, l.city, l.state, l.country, WORK[l.type], l.type, l.offer, l.email, l.phone, l.proof].join(' ').toLowerCase(); });
+  const count = f => Object.entries(leads.reduce((c, l) => { c[f(l)] = (c[f(l)] || 0) + 1; return c; }, {})).sort((a, b) => b[1] - a[1]);
+  for (const [sel, f] of [['#state', l => l.country === 'IN' ? l.state : 'বিদেশ'], ['#offer', l => l.offer]]) for (const [v, n] of count(f)) { const o = el('option', '', `${v} (${bn(n)})`); o.value = v; $(sel).append(o); }
+  draw();
+  const cap = window.claude?.use ? window.claude : {use: async () => null};
+  cap.use('downloads').then(d => { if (!d) return; $('#save').hidden = false; $('#save').onclick = () => { const cell = v => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`, rows = [['নাম', 'কাজ', 'শহর', 'রাজ্য', 'দেশ', 'ফোন', 'ইমেল', 'ওয়েবসাইট', 'দরকার', 'ওদের সাইটে', 'অফার', 'দাম', 'অবস্থা', 'বিষয়', 'মেসেজ'], ...chosen().map(l => [l.name, WORK[l.type], l.city, l.state, l.country, l.phone, l.email, l.site, l.need, l.proof, l.offer, l.price, KIND[stand(l)], l.subject, l.message])]; d.save({filename: 'blackwatch-leads.csv', data: '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')}).catch(() => {}); }; });
+  db = await cap.use('db');
+  if (!db) return;
+  const late = setTimeout(() => { $('#note').textContent = 'কাকে মেসেজ গেছে, সেটা এখনো আনা যায়নি।'; }, 10000);
+  db.doc('state/now').onSnapshot(snap => { if (!snap.metadata.fromCache) clearTimeout(late); if (snap.exists) S = {sent: {}, replies: {}, skip: {}, ...snap.data()}; draw(); }, () => clearTimeout(late));
+}
+start();
+}
+</script>
+</body>
+</html>

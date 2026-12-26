@@ -33,7 +33,7 @@ function studio(companies, {sites, ...more} = {}) {
   const w = google({fetch: web({...SEAVIEW, ...sites}), ...more});
   w.addSheet('blackwatch-prospects', [HEAD, ...companies.map(b => HEAD.map(h => b[h]))]);
   w.run('setUp()');
-  for (const [k, v] of [['Your name', 'Asha Roy'], ['Postal address', '12 Station Road, Bolpur 731204, India'], ['Alerts go to', 'owner@example.com']]) w.set(k, v);
+  for (const [k, v] of [['Your name', 'Asha Roy'], ['Postal address', '12 Station Road, Bolpur 731204, India'], ['Alerts go to', 'owner@example.com'], ['Demo page', 'https://www.blackwatchtechnologies.in/demo.html']]) w.set(k, v);
   return w;
 }
 const lead = (company, sites) => { const w = studio([company], {sites}); w.run('preview()'); return w.sheet('Leads').rows()[0]; };
@@ -73,8 +73,9 @@ test('reads addresses the way each country writes them', () => {
   assert.deepEqual(towns('SG', '1 Raffles Place, Singapore 048616'), []);
 });
 for (const [what, text] of [['a visitor counter', 'Total visitors in Pune 411045, in Delhi 110001000'], ['round numbers', 'Pune 400000 happy customers, Mumbai 500000 meals'], ['the wrong postal zone', 'Delhi Road, Meerut 700001. Mumbai Naka 452001'], ['a phone number', 'Pune +91 411045 2233, Delhi 110-001-22'], ['one place under two names', 'Kanoi, Jaisalmer 345001. Fort Road, Pokhran, Jaisalmer. Sam, Jodhpur 345001'],
-  ['an exam board', 'Our school in Pune 411045. Affiliated to CBSE, Preet Vihar, Delhi 110092'], ['a post box', 'Office: Pune 411045. Mail: P.O. Box 1234, Mumbai 400001. PO Box 88, Delhi 110001'], ['an embassy and a trade fair', 'Office: Pune 411045. German Consulate, Nariman Point, Mumbai 400021. Meet us at Auto Expo, Greater Noida 201306']])
+  ['an exam board', 'Our school in Pune 411045. Affiliated to CBSE, Preet Vihar, Delhi 110092'], ['a list of delivery areas', 'Office: Mill Road, Howrah 711102. We deliver! Quick test: Kolkata (700001), Howrah (711101), Siliguri (734001), Delhi (110001)'], ['a post box', 'Office: Pune 411045. Mail: P.O. Box 1234, Mumbai 400001. PO Box 88, Delhi 110001'], ['an embassy and a trade fair', 'Office: Pune 411045. German Consulate, Nariman Point, Mumbai 400021. Meet us at Auto Expo, Greater Noida 201306']])
   test(`is not an address: ${what}`, () => assert.equal(says(text), undefined));
+test('an address printed twice in a row is still one address', () => assert.equal(says('4 Beach Road, Puri 752001 | Puri 752001. Station Road, Digha 721428')['Why them'], 'Addresses in Puri and Digha'));
 test('schools get the school ERP and its own price', () => {
   const l = lead(hotel({name: 'Seaview Preschool', kind: 'school'}));
   assert.equal(l['We offer'], 'School ERP'); assert.match(l.Message, /attendance, fees and marks.+Mark a student absent in Puri.+School ERP starts at ₹19,999/s); assert.doesNotMatch(l.Message, /hardware store/);
@@ -135,7 +136,7 @@ test('a website that kills the run is not tried again', () => {
 
 /* ============ Who is left alone ============ */
 const withSite = (text, more, site) => lead(hotel(), {'seaview.in': {html: page({text: HOUSES + ' ' + text}), ...site}, ...more});
-for (const [what, text] of [['a dealer login', 'Home Products Dealer Login'], ['a parent portal', 'Admissions Parent Portal Contact'], ['an ERP login', 'ERP Login'], ['a wish for no offers', 'No unsolicited emails please'], ['a listed company', 'CIN: L55101WB1998PLC012345'], ['investors', 'About Investor Relations Media'], ['900 dealers', 'Trusted by 900+ Dealers']])
+for (const [what, text] of [['a dealer login', 'Home Products Dealer Login'], ['a parent portal', 'Admissions Parent Portal Contact'], ['an ERP login', 'ERP Login'], ['a wish for no offers', 'No unsolicited emails please'], ['a listed company', 'CIN: L55101WB1998PLC012345'], ['investors', 'About Investor Relations Media'], ['an investor page', 'Home Investor ESG Contact'], ['900 dealers', 'Trusted by 900+ Dealers']])
   test(`left alone: ${what}`, () => { assert.equal(withSite(text), undefined); assert.ok(withSite('')); });
 test('left alone: a system at erp.company.com, unless that domain answers to any name', () => {
   assert.equal(withSite('', {'erp.seaview.in': {}}), undefined);
@@ -185,7 +186,7 @@ test('rupee prices, GST and WhatsApp stay where they belong', () => {
 });
 test('every trade and every offer gives a clean message', () => {
   const kinds = google({fetch: web()}).run('Object.keys(KINDS)');
-  for (const kind of [...kinds, 'something else']) for (const [text, extra] of [[HOUSES, ''], [HOUSES + ' Darjeeling 734101 Kolkata 700016 Siliguri 734001', ''], [HOUSES, cart], ['40+ Dealers', ''], ['Franchise Enquiry', ''], ['Our Branches', ''], ['Hello', '<a href="https://forms.gle/a">x</a>']]) for (const city of ['Rajkot', '']) {
+  for (const kind of [...kinds, 'something else']) for (const [text, extra] of [[HOUSES, ''], [HOUSES + ' Mall Road, Darjeeling 734101. Park Street, Kolkata 700016. College Para, Siliguri 734001', ''], [HOUSES, cart], ['40+ Dealers', ''], ['Franchise Enquiry', ''], ['Our Branches', ''], ['Hello', '<a href="https://forms.gle/a">x</a>']]) for (const city of ['Rajkot', '']) {
     const l = says(text + ' clinic pharmacy school classes hotel salon gym restaurant travel logistics furniture hardware electronics fashion grocery garage distributor manufacturer shop', extra, {kind, city, name: 'Seaview'});
     assert.doesNotMatch(l.Subject + l.Message + l.Sample, /undefined|null|\[|NaN|  /, kind); assert.ok(l.Subject.length < 90, l.Subject);
     assert.ok(l.Message.split(/\s+/).length < 190, `${kind} is ${l.Message.split(/\s+/).length} words`);
@@ -221,7 +222,15 @@ test('preview prepares messages and sends nothing, ever', () => {
   const w = studio(three); w.run('preview()'); w.run('everyHour()'); w.run('everyHour()');
   assert.equal(w.sheet('Leads').rows().length, 3); assert.equal(w.mail.length, 0);
 });
-test('going live needs a name, an address, an alert email and a published sample page', () => {
+test('works without any web page: the message offers to show the sample instead', () => {
+  const w = studio([hotel()]); w.set('Demo page', ''); w.run('preview()'); const l = w.sheet('Leads').rows()[0];
+  assert.equal(l.Sample, ''); assert.doesNotMatch(l.Message, /https?:|tabs|button|undefined/);
+  assert.match(l.Message, /with your name on it\. In it you can make a bill in Puri and watch.+The same sample also shows the data pipeline.+Can I show it to you in a 10 minute call this week\? Reply with a time, or call or WhatsApp me on \+91 89183 68960\.$/s);
+  w.run('goLive()'); w.pass(24 * 6); const [first, second] = w.sent();
+  assert.ok(first && second); assert.doesNotMatch(first.body + second.body, /demo\.html|undefined/); assert.match(second.body, /I wrote to you about the working sample I made for Hotel Sea View/);
+  w.receive({from: 'seaviewpuri@gmail.com', body: 'What is the price?'}); w.pass(1); assert.doesNotMatch(w.alerts.at(-1).body, /Their sample|undefined/);
+});
+test('going live needs a name, an address, an alert email and, when one is given, a working sample page', () => {
   const w = studio(three); w.set('Postal address', '');
   w.run('goLive()'); assert.match(w.said.at(-1), /Postal address/); assert.equal(w.triggers.length, 0);
   const x = studio(three, {sites: {'blackwatchtechnologies.in': {code: 404}}});
