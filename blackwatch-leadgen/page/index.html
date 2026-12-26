@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlackWatch লিডস</title>
+<meta name="claude:search" content="BlackWatch Technologies sales leads in Bengali: a searchable list of companies that need an ERP, a data pipeline or a SaaS platform. Each card shows contact details, what the company needs, how that is known, the offer, the full message and a demo with the company's name on it. One tap sends the email from the owner's Gmail or opens a WhatsApp chat with the message written. Also a mini CRM that shows who was messaged and who answered. Violet and dark ink, made for a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2fb,#100e18);--card:light-dark(#fff,#1c1929);--ink:light-dark(#1a1726,#f2f0fa);--soft:light-dark(#5b5670,#aaa4c2);--line:light-dark(#e2def0,#322d47);--bw:#6d4aec;--link:light-dark(#5a37d8,#b5a2ff);--night:#1a1726;--hot:#ffcf4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+header{background:var(--night);color:#fff;padding:26px 0 20px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800;margin:0}
+header p{margin:10px 0 0;color:#cfc9e4;max-width:56ch}header p b{color:#fff}.tabs{margin-top:20px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tabs button{border:0;border-radius:14px;background:#2b2640;color:#fff;padding:12px 4px 9px;line-height:1.2;font-size:14px}
+.tabs b{display:block;font-size:clamp(17px,5vw,34px);line-height:1.1;font-weight:700}
+.tabs [aria-pressed=true]{background:var(--bw)}
+.find{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.find input{grid-column:1/-1}
+.find input,.find select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}
+#note{margin:2px 0 12px;color:var(--soft);font-size:15px}
+.box{background:var(--card);border-radius:18px;padding:16px 18px;margin:0 0 14px}.box h2{margin-bottom:8px}.box ol{margin:0 0 4px;padding-left:22px}.box li{margin:8px 0}.box .do{margin-top:8px}
+#setup{box-shadow:0 0 0 3px var(--hot)}
+#run{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:6px 0 14px}#run button{min-height:52px;border:0;border-radius:14px;background:var(--bw);color:#fff;font-weight:700;padding:0 22px}#run button:disabled{opacity:.6}#run span{flex:1 1 200px;color:var(--soft);font-size:15px}
+#run[hidden]{display:none}
+.say{margin:10px 0 0;font-size:15px;font-weight:600}.say button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;font-weight:600;padding:0 14px;margin:6px 0 0}.box li button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;font-weight:600;padding:0 14px;margin:6px 0 0}.say input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;margin:8px 0;font-size:16px;font-weight:400}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;align-items:start}
+article{background:var(--card);border-radius:18px;padding:18px 18px 14px}
+article.hot{box-shadow:0 0 0 3px var(--hot)}
+h2{font-size:21px;line-height:1.2;font-weight:700;margin:0;overflow-wrap:anywhere}
+.where{color:var(--soft);font-size:15px;margin:3px 0 10px}
+.state{float:right;margin:2px 0 4px 10px;border-radius:99px;padding:2px 11px;font-size:13.5px;font-weight:600;background:light-dark(#ebe6fd,#352c5c);color:light-dark(#4a2fb0,#d3c8ff)}
+.state.hot{background:var(--hot);color:#3a2a00}.state.off{background:var(--line);color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px}
+dt{color:var(--soft);font-size:15px}dd{margin:0;overflow-wrap:anywhere}
+dd.offer{font-weight:600}
+blockquote{margin:12px 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d1,#3b3113);white-space:pre-wrap;overflow-wrap:anywhere}
+.do{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.do>*{min-height:44px;display:inline-flex;align-items:center;border-radius:12px;padding:0 14px;font-size:16px;font-weight:600;border:1.5px solid var(--line);background:none;text-decoration:none;color:var(--ink)}
+.do .main{background:var(--bw);border-color:var(--bw);color:#fff}.do .wa{background:#157a48;border-color:#157a48;color:#fff}.do .main,.do .wa{flex:1 1 40%;justify-content:center;min-height:48px}.do :disabled{opacity:.65;cursor:default}
+.mail{margin-top:14px;border-top:1.5px solid var(--line);padding-top:12px}
+.mail pre{font:inherit;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
+.mail b{display:block}
+.end{text-align:center;padding:26px 0 60px}
+.end button{height:50px;border-radius:14px;border:0;background:var(--night);color:#fff;padding:0 24px;font-weight:600;margin:4px}
+:root[data-theme=dark] .end button{background:#352c5c}
+#show{position:fixed;inset:0;z-index:9;background:var(--night);display:grid;grid-template-rows:auto 1fr}
+#show[hidden]{display:none}
+#show div{display:flex;align-items:center;gap:12px;color:#fff;padding:8px 8px 8px 16px}
+#show b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#show button{min-height:44px;border:0;border-radius:12px;background:var(--bw);color:#fff;padding:0 18px;font-weight:600}
+iframe{border:0;width:100%;height:100%;background:#fff}
+a{color:var(--link)}
+@media(min-width:760px){.find{grid-template-columns:2fr 1fr 1fr}.find input{grid-column:auto}.tabs{max-width:720px}.tabs button{padding:14px 8px 11px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>BlackWatch লিডস</h1>
+  <p>প্রতিটা কোম্পানির জন্য আলাদা মেসেজ আর ডেমো তৈরি আছে। “ইমেল পাঠাও” চাপলে তোমার Gmail থেকে সোজা চলে যায়। “WhatsApp” চাপলে মেসেজ আর ডেমো লিংক লেখা অবস্থায় চ্যাট খোলে, শুধু পাঠাও চাপতে হয়।</p>
+  <div class="tabs" id="tabs"></div>
+</div></header>
+<main class="wrap">
+  <div class="find"><input id="q" type="search" placeholder="নাম, শহর বা কাজ লিখে খোঁজো" aria-label="খোঁজো"><select id="state" aria-label="রাজ্য"><option value="">সব রাজ্য</option></select><select id="offer" aria-label="অফার"><option value="">সব অফার</option></select></div>
+  <section class="box" id="setup" hidden></section>
+  <div id="run" hidden><button></button><span role="status"></span></div>
+  <p id="note">লিড আনছি…</p>
+  <div id="list"></div>
+  <div class="end"><button id="more" hidden></button><button id="save" hidden>Excel ফাইল নামাও</button></div>
+</main>
+<div id="show" hidden role="dialog" aria-label="ডেমো"><div><b></b><button>বন্ধ করো</button></div></div>
+<script src="text.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), bn = n => n.toLocaleString('bn-IN'), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const WORK = {factory: 'কারখানা', distributor: 'ডিস্ট্রিবিউটর', pharmacy: 'ওষুধের দোকান', hardware: 'হার্ডওয়্যার', grocery: 'মুদি ও খাবার', fashion: 'জামাকাপড়', electronics: 'ইলেকট্রনিক্স', furniture: 'আসবাব', shop: 'দোকান', restaurant: 'রেস্তোরাঁ', hotel: 'হোটেল', clinic: 'ক্লিনিক ও হাসপাতাল', salon: 'স্যালন', gym: 'জিম', auto: 'গাড়ির কাজ', logistics: 'লজিস্টিকস', travel: 'ট্রাভেল', service: 'সার্ভিস', school: 'স্কুল', coaching: 'কোচিং ও ইনস্টিটিউট'};
+const LAND = {US: 'আমেরিকা', AU: 'অস্ট্রেলিয়া', GB: 'ব্রিটেন', NZ: 'নিউজিল্যান্ড'};
+const TABS = [['all', 'সব'], ['left', 'বাকি'], ['sent', 'মেসেজ গেছে'], ['reply', 'উত্তর'], ['hot', 'আগ্রহী']];
+const KIND = {left: 'বাকি', skip: 'বাদ', sent: 'মেসেজ গেছে', hot: 'আগ্রহী', other: 'উত্তর এসেছে', no: 'না বলেছে', bounced: 'মেইল পৌঁছায়নি'};
+const NONE = {sent: {}, via: {}, thread: {}, remind: {}, replies: {}, skip: {}, me: {}, demo: '', open: false, address: ''};
+const DAY_LIMIT = 30, AT_ONCE = 10, REMIND_AFTER = 4; // more than that and Google may lock a private Gmail
+const SUBJECTS = ['one ERP for', 'one school ERP for', 'sales in one report', 'no more copying from Google Forms', 'a login for every'];
+let leads = [], S = NONE, stored = {}, unsaved = [], known = false, db = null, mcp = null, tab = 'all', shown = 30, running = false, runs = '';
+const open = new Set(), count = new Map(), busy = new Set(), said = new Map(), sure = new Set(), asks = new Set(), sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/** What their own website says, and what follows from it. */
+const PROOF = {addresses: l => `${bn(l.towns.length)}টা শহরে ঠিকানা: ${l.towns.slice(0, 4).join(', ')}${l.towns.length > 4 ? ` আর ${bn(l.towns.length - 4)}টা` : ''}`, partners: (l, s) => `লেখা আছে “${s.quote}”`, network: (l, s) => `লেখা আছে “${s.quote}”`, branches: (l, s) => `লেখা আছে “${s.quote}”`, invites: (l, s) => `নতুন পার্টনার খুঁজছে: “${s.quote}”`, form: () => 'Google Form দিয়ে তথ্য নেয়', online: () => 'অনলাইনেও বিক্রি করে'};
+const NEED = {'ERP setup': () => 'সব শাখার বিল আর স্টক এক জায়গায়', 'School ERP': () => 'সব শাখার হাজিরা, ফি আর মার্কস এক জায়গায়', 'SaaS platform': l => l.signs.some(s => s.id === 'partners' || s.id === 'invites') ? 'প্রত্যেক ডিলার বা পার্টনারের আলাদা লগইন' : 'প্রত্যেক শাখার আলাদা লগইন, সব হিসাব এক জায়গায়', 'Data pipeline': l => l.signs.some(s => s.id === 'online') ? 'দোকান আর অনলাইন বিক্রির এক রিপোর্ট' : 'ফর্ম আর বিলের তথ্য নিজে থেকে এক রিপোর্টে'};
+
+/** One word for where a lead stands. A reply counts more than a sent message. */
+const stand = l => S.replies[l.id]?.kind || (S.sent[l.id] ? 'sent' : S.skip[l.id] ? 'skip' : 'left');
+const inTab = (l, t) => { const s = stand(l); return t === 'all' || t === s || t === 'sent' && Boolean(S.sent[l.id]) || t === 'reply' && Boolean(S.replies[l.id]); };
+/** Names are typed the way they sound, so "Sraboni" has to find "Shrobonee": only the consonants count, and sh, bh or v are read as s and b. */
+const sound = t => t.toLowerCase().split(/[^a-z]+/).map(w => w.replace(/[vw]/g, 'b').replace(/z/g, 'j').replace(/ph/g, 'f').replace(/[aeiouyh]/g, '').replace(/(.)\1+/g, '$1')).join(' ');
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+const words = l => ({name: S.me.name || 'The BlackWatch team', url: S.open ? BW.link(S.demo, l.sample) : '', address: S.address});
+const mobile = l => /^(91[6-9]\d{9}|447\d{9})$/.test(l.phone);
+const byMail = id => ['email', 'draft'].includes(S.via?.[id]);
+const waits = l => stand(l) === 'sent' && byMail(l.id) && S.thread?.[l.id] && !S.remind?.[l.id] && (Date.parse(today()) - Date.parse(S.sent[l.id])) / 864e5 >= REMIND_AFTER;
+const mailsToday = () => Object.entries(S.sent).filter(([id, d]) => d === today() && byMail(id)).length + Object.values(S.remind).filter(d => d === today()).length;
+const day = d => new Date(d + 'T12:00').toLocaleDateString('bn-IN', {day: 'numeric', month: 'long'});
+
+const button = (text, cls, run) => { const b = el('button', cls, text); b.onclick = run; return b; };
+
+function card(l) {
+  const s = stand(l), a = el('article', s === 'hot' ? 'hot' : ''), dl = el('dl'), send = el('div', 'do'), act = el('div', 'do'), reply = S.replies[l.id], c = count.get(l.id), going = busy.has(l.id), again = waits(l);
+  a.dataset.id = l.id;
+  const state = s === 'sent' ? ({whatsapp: 'WhatsApp গেছে', draft: 'Gmail-এ ড্রাফট'}[S.via[l.id]] || 'ইমেল গেছে') + ', ' + day(S.sent[l.id]) : KIND[s];
+  a.append(el('span', 'state' + (s === 'hot' ? ' hot' : ['skip', 'no', 'bounced'].includes(s) ? ' off' : ''), state), el('h2', '', l.name), el('p', 'where', `${WORK[l.type] || 'সার্ভিস'}, ${l.city}${l.country === 'IN' ? `, ${l.state}` : `, ${LAND[l.country]}`}`));
+  if (reply?.text) a.append(el('blockquote', '', reply.text));
+  for (const [k, v, cls] of [['দরকার', l.need], ['ওদের সাইটে', l.proof], ['অফার', `${l.offer}, ${l.price} থেকে`, 'offer']]) dl.append(el('dt', '', k), el('dd', cls, v));
+  if (mcp && (s === 'left' || again || c || going)) {
+    const b = button(going ? 'যাচ্ছে…' : c ? `থামাও (${bn(c)})` : again ? 'মনে করিয়ে দাও' : 'ইমেল পাঠাও', 'main', () => c ? stop(l) : press(l, again));
+    b.disabled = going;
+    send.append(b);
+  }
+  if (mobile(l) && !['skip', 'no'].includes(s)) {
+    const w = el('a', 'wa', 'WhatsApp');
+    if (S.open) { w.href = 'https://wa.me/' + l.phone + '?text=' + encodeURIComponent(BW.chat(l, words(l))); w.target = '_blank'; w.rel = 'noopener'; } else { w.href = '#setup'; }
+    w.onclick = e => {
+      if (!S.open) { e.preventDefault(); return tell(l, 'আগে ওপরের ১ নম্বর কাজটা করো, নইলে ওরা ডেমো খুলতে পারবে না।'); }
+      if (db && s === 'left') setTimeout(() => save({sent: {[l.id]: today()}, via: {[l.id]: 'whatsapp'}}), 500); // after the chat has opened
+    };
+    send.append(w);
+  }
+  act.append(button('ডেমো দেখো', '', () => showDemo(l)));
+  const more = button('মেসেজ', '', () => { open.has(l.id) ? open.delete(l.id) : open.add(l.id); redraw(l); });
+  more.setAttribute('aria-expanded', open.has(l.id));
+  act.append(more);
+  if (l.phone) { const call = el('a', '', '+' + l.phone.replace(/^(91)(\d{5})/, '$1 $2 ')); call.href = 'tel:+' + l.phone; act.append(call); }
+  a.append(dl);
+  if (send.children.length) a.append(send);
+  a.append(act);
+  if (asks.has(l.id)) {
+    const box = el('div', 'say', 'আমেরিকার আইনে মেইলে তোমার পুরো ঠিকানা থাকতে হয়। একবার লিখলেই হবে, পরে আর লাগবে না।'), field = el('input');
+    field.placeholder = 'রাস্তা, শহর, পিন, India'; field.setAttribute('aria-label', 'তোমার ঠিকানা'); field.autocomplete = 'street-address';
+    box.append(field, button('সেভ করে পাঠাও', '', async () => { const t = field.value.replace(/\s+/g, ' ').trim(); if (t.length < 12) return field.focus(); asks.delete(l.id); if (await save({address: t})) press(l); }));
+    a.append(box);
+  }
+  const line = said.get(l.id);
+  if (line) { const w = el('p', 'say', line.text + ' '); w.setAttribute('role', 'status'); if (line.url) { const go = el('a', '', 'Gmail খোলো'); go.href = line.url; go.target = '_blank'; go.rel = 'noopener'; w.append(go); } if (line.run) w.append(button(line.name, '', line.run)); a.append(w); }
+  if (open.has(l.id)) {
+    const m = el('div', 'mail'), web = el('a', '', l.site), copy = el('button', '', 'মেসেজ কপি করো'), fact = (k, v) => { const p = el('div'); p.append(k + ': ', v); return p; }, row = el('div', 'do');
+    web.href = 'https://' + l.site; web.target = '_blank'; web.rel = 'noopener';
+    copy.onclick = () => navigator.clipboard.writeText(S.open ? BW.chat(l, words(l)) : l.message).then(() => { copy.textContent = 'কপি হয়েছে'; }, () => { copy.textContent = 'কপি করা গেল না'; });
+    row.append(copy);
+    if (db && (s === 'left' || s === 'skip')) row.append(button(s === 'skip' ? 'আবার তালিকায় আনো' : 'এদের পাঠিও না', '', () => save({skip: {[l.id]: s !== 'skip'}})));
+    if (db && s === 'sent' && S.via[l.id] === 'whatsapp') row.append(button('পাঠাইনি, বাকিতে রাখো', '', () => save({sent: {[l.id]: ''}, via: {[l.id]: ''}})));
+    if (db && S.sent[l.id]) for (const [kind, name] of [['hot', 'ওরা আগ্রহী'], ['no', 'না বলেছে']]) if (s !== kind) row.append(button(name, '', () => save({replies: {[l.id]: {...reply, at: today(), kind}}})));
+    m.append(fact('ইমেল', l.email), fact('ওয়েবসাইট', web), el('b', '', l.subject), el('pre', '', l.message), row);
+    a.append(m);
+  }
+  return a;
+}
+const redraw = l => document.querySelector(`[data-id="${l.id}"]`)?.replaceWith(card(l));
+const tell = (l, text, more) => { text ? said.set(l.id, {text, ...more}) : said.delete(l.id); redraw(l); };
+
+function chosen() {
+  const words = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean), st = $('#state').value, of = $('#offer').value;
+  const near = leads.filter(l => inTab(l, tab) && (!st || (l.country === 'IN' ? l.state : 'বিদেশ') === st) && (!of || l.offer === of)), exact = near.filter(l => words.every(w => l.find.includes(w)));
+  /* Nothing is written that way: look for names that sound like it, the ones that begin with it first. */
+  const heard = words.map(sound).filter(w => w.length > 2), hit = exact.length || !heard.length ? exact : near.filter(l => heard.every(w => l.sound.includes(w)));
+  const first = l => ({hot: 0, other: 1}[stand(l)] ?? 2) + (exact.length || !heard.length || l.sound.split(' ').includes(heard[0]) ? 0 : .5);
+  return hit.sort((a, b) => first(a) - first(b) || a.no - b.no);
+}
+
+function draw() {
+  $('#tabs').replaceChildren(...TABS.map(([id, name]) => { const b = el('button'); b.setAttribute('aria-pressed', id === tab); b.append(el('b', '', bn(leads.filter(l => inTab(l, id)).length)), name); b.onclick = () => { tab = id; shown = 30; draw(); }; return b; }));
+  const list = chosen(), sent = Object.values(S.sent).filter(Boolean).length;
+  setup(); bar();
+  $('#list').replaceChildren(...list.slice(0, shown).map(card));
+  $('#note').textContent = !list.length ? 'এমন কোনো লিড নেই।' : tab === 'all' || tab === 'left' ? `${bn(list.length)}টা লিড, ওপরেরগুলোর সম্ভাবনা বেশি। ${sent ? `${bn(sent)}টা কোম্পানিকে মেসেজ গেছে।` : 'এখনো কাউকে মেসেজ পাঠানো হয়নি।'}` : `${bn(list.length)}টা লিড`;
+  $('#more').hidden = list.length <= shown;
+  $('#more').textContent = `আরও ${bn(Math.min(30, list.length - shown))}টা দেখাও`;
+}
+
+/* ---------- Saving: shown at once, written one after the other ---------- */
+const merge = (a, b) => { const o = {...a}; for (const k in b) o[k] = b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(o[k], b[k]) : b[k]; return o; };
+const settle = () => { S = unsaved.reduce(merge, merge(NONE, stored)); };
+let writing = Promise.resolve();
+/** An email that has gone must never look unsent, so with keep the change stays even when it cannot be written yet. */
+function save(change, keep) {
+  unsaved.push(change); settle(); draw();
+  const done = () => { unsaved = unsaved.filter(x => x !== change); };
+  return writing = writing.then(async () => {
+    for (const wait of keep ? [0, 2000, 6000, 15000] : [0]) {
+      await sleep(wait);
+      try { await db.doc('state/now').update(change); stored = merge(stored, change); done(); settle(); return true; } catch (e) { /* try again */ }
+    }
+    if (!keep) { done(); settle(); draw(); }
+    $('#note').textContent = keep ? 'মেইল গেছে, কিন্তু পেজে সেভ হয়নি। ইন্টারনেট দেখো, পেজটা এখন বন্ধ কোরো না।' : 'সেভ করা গেল না। একটু পরে আবার চেষ্টা করো।';
+    return false;
+  });
+}
+
+/* ---------- Sending from the owner's own Gmail ---------- */
+const WHY = {needs_reauth: 'Gmail-এর সঙ্গে সংযোগ কেটে গেছে। Claude-এর Settings, Connectors থেকে Gmail আবার কানেক্ট করো।', approval_required: 'অনুমতি পাওয়া যায়নি, তাই যায়নি। আবার চাপো, তারপর Allow দাও।', rate_limited: 'একটু বেশি তাড়াতাড়ি হচ্ছে। এক মিনিট পরে আবার চাপো।', picture: 'ডেমোর ছবি আনা গেল না। আবার চাপো।'};
+WHY.server_not_connected = WHY.selection_required = WHY.server_not_found = WHY.needs_reauth;
+WHY.not_in_manifest = WHY.consent_required = WHY.cancelled = WHY.approval_required;
+const HOPELESS = new Set(['needs_reauth', 'server_not_connected', 'selection_required', 'server_not_found', 'approval_required', 'consent_required', 'not_in_manifest', 'blocked_by_policy', 'rate_limited', 'held_export', 'not_granted', 'capability_disabled']);
+const reason = e => WHY[e?.code] || (e?.code === 'tool_error' ? 'Gmail পাঠায়নি: ' + String(e.message).slice(0, 160) : 'গেল না। ইন্টারনেট দেখে আবার চাপো।');
+async function gmail(tool, input) { const {payload} = await mcp.callTool('Gmail', tool, input); return typeof payload === 'string' ? JSON.parse(payload) : payload || {}; }
+const find = (query, more) => gmail('search_threads', {query, pageSize: 1, view: 'THREAD_VIEW_IDS_ONLY', ...more});
+
+/** The pictures lie ten to a file, ready for Gmail. The last file is kept, because the next lead is usually in it. */
+let pack = {};
+async function picture(l) {
+  if (!pack[l.id]) try { pack = await (await fetch(`pic/${String((l.id.slice(1) - 1) / 10 | 0).padStart(3, '0')}.json`)).json(); } catch (e) { throw {code: 'picture'}; }
+  if (!pack[l.id]) throw {code: 'picture'};
+  return pack[l.id];
+}
+const letter = async l => { const m = BW.mail(l, words(l)); return {to: [m.to], subject: m.subject, body: m.body, htmlBody: m.htmlBody, attachments: [{filename: 'sample.jpg', mimeType: 'image/jpeg', inline: true, content: await picture(l)}]}; };
+
+/** One email, or the reminder in the same conversation. Says 'sent', 'left' (not this one) or 'stop' (no other would go either). */
+async function deliver(l, again) {
+  if (busy.has(l.id) || S.sent[l.id] && !again) return 'left';
+  busy.add(l.id); said.delete(l.id); redraw(l);
+  const done = (thread, via = 'email') => save(again ? {remind: {[l.id]: today()}} : {sent: {[l.id]: today()}, via: {[l.id]: via}, thread: {[l.id]: thread || ''}}, true);
+  let end = 'left', line = '', more;
+  try {
+    if (!again && !sure.has(l.id) && (await find(`{from:${l.email} to:${l.email}}`)).threads?.length) {
+      line = 'এদের সঙ্গে আগে মেইলে কথা হয়েছে, তাই পাঠাইনি।'; more = {name: 'তবু পাঠাও', run: () => { sure.add(l.id); deliver(l); }};
+    } else {
+      const r = again ? BW.reminder(l, words(l)) : null, input = again ? {to: [r.to], subject: r.subject, body: r.body, htmlBody: r.htmlBody, replyThreadId: S.thread[l.id]} : await letter(l);
+      try { done((await gmail('send_message', input)).threadId); end = 'sent'; } catch (e) {
+        if (e?.code === 'blocked_by_policy' && !again) { const d = await gmail('create_draft', input); done(d.threadId, 'draft'); end = 'sent'; line = 'সোজা পাঠানোর অনুমতি নেই, তাই Gmail-এর Drafts-এ রেখেছি। ওখানে Send চাপো।'; more = {url: d.viewUrl}; } else {
+          /* A lost answer does not mean that the mail did not go: look before anyone presses again. */
+          if (HOPELESS.has(e?.code) || e?.code === 'tool_error') throw e;
+          await sleep(3000);
+          const t = again ? null : (await find(`in:sent to:${l.email} newer_than:1d`)).threads?.[0];
+          if (!t) throw e;
+          done(t.id); end = 'sent';
+        }
+      }
+    }
+  } catch (e) { line = reason(e); end = HOPELESS.has(e?.code) ? 'stop' : 'left'; }
+  busy.delete(l.id);
+  tell(l, line, more);
+  return end;
+}
+
+/** One tap sends, after four seconds in which it can still be stopped. */
+function press(l, again) {
+  if (l.country === 'US' && !S.address) { asks.add(l.id); return redraw(l); }
+  if (mailsToday() >= DAY_LIMIT) return tell(l, `আজ ${bn(DAY_LIMIT)}টা ইমেল হয়ে গেছে। এর বেশি পাঠালে Google তোমার Gmail আটকে দিতে পারে। কাল আবার পাঠিও।`);
+  count.set(l.id, 4); said.delete(l.id); redraw(l);
+  const tick = () => { const n = count.get(l.id); if (!n) return; if (n > 1) { count.set(l.id, n - 1); const b = document.querySelector(`[data-id="${l.id}"] .main`); if (b) b.textContent = `থামাও (${bn(n - 1)})`; setTimeout(tick, 1000); } else { count.delete(l.id); deliver(l, again); } };
+  setTimeout(tick, 1000);
+}
+const stop = l => { count.delete(l.id); tell(l, 'থামিয়েছি, পাঠাইনি।'); };
+
+/** The next ones of the list below, one by one. */
+const next = () => chosen().filter(l => stand(l) === 'left' && !busy.has(l.id) && !count.has(l.id) && (l.country !== 'US' || S.address)).slice(0, Math.max(0, Math.min(AT_ONCE, DAY_LIMIT - mailsToday())));
+async function run() {
+  if (running) { running = false; runs = 'থামছি…'; return bar(); }
+  const todo = next(); let sent = 0, left = 0, end = '';
+  running = true;
+  for (const [i, l] of todo.entries()) {
+    runs = `${bn(i + 1)}/${bn(todo.length)}: ${l.name}। পেজটা খোলা রাখো।`; bar();
+    const r = await deliver(l);
+    r === 'sent' ? sent++ : left++;
+    if (r === 'stop') { end = said.get(l.id)?.text || ''; break; }
+    if (!running) break;
+    if (i < todo.length - 1) await sleep(4000 + Math.random() * 4000);
+    if (!running) break;
+  }
+  running = false;
+  runs = `${bn(sent)}টা চলে গেছে${left ? `, ${bn(left)}টা যায়নি` : ''}। ${end}`; draw();
+}
+function bar() {
+  const box = $('#run'), b = box.querySelector('button'), n = next().length;
+  box.hidden = !mcp || !known;
+  b.textContent = running ? 'থামাও' : n ? `পরের ${bn(n)}টা ইমেল পাঠাও` : 'আজকের মতো শেষ';
+  b.disabled = !running && !n; b.onclick = run;
+  box.querySelector('span').textContent = runs || (n ? `নিচের তালিকার ওপর থেকে, একটার পর একটা। আজ গেছে ${bn(mailsToday())}টা, দিনে ${bn(DAY_LIMIT)}টার বেশি নয়।` : mailsToday() >= DAY_LIMIT ? 'এর বেশি পাঠালে Google তোমার Gmail আটকে দিতে পারে। কাল আবার।' : 'এই তালিকায় পাঠানোর মতো আর কেউ বাকি নেই।');
+}
+
+/** What has to be done once, before the first company hears from us. */
+function setup() {
+  const box = $('#setup');
+  box.hidden = !known || S.open || !S.demo;
+  if (box.hidden || box.children.length) return;
+  const list = el('ol'), one = el('li', '', 'ডেমো পেজটা সবার জন্য খুলে দাও, নইলে কোম্পানি ডেমো দেখতে পাবে না। '), page = el('a', '', 'ডেমো পেজ খোলো'), two = el('li', '', 'নিজেকে একটা ইমেল পাঠিয়ে দেখে নাও। Claude অনুমতি চাইলে Allow দাও। '), line = el('p', 'say');
+  page.href = S.demo; page.target = '_blank'; page.rel = 'noopener';
+  one.append(page, ', ওপরে Share চাপো, তারপর Public করে দাও।');
+  const mine = button('নিজেকে পাঠাও', '', async () => {
+    mine.disabled = true; line.textContent = 'যাচ্ছে…';
+    try { const m = await letter({...leads[0], email: S.me.email}); await gmail('send_message', {...m, subject: '[Test] ' + m.subject}); line.textContent = 'চলে গেছে। Gmail খুলে দেখো।'; } catch (e) { line.textContent = e?.code === 'blocked_by_policy' ? 'এই পেজ থেকে সোজা মেইল পাঠানো বন্ধ আছে। তখন মেইলগুলো Gmail-এর Drafts-এ তৈরি হবে, তুমি Send চাপবে।' : reason(e); }
+    mine.disabled = false;
+  }), row = el('div', 'do');
+  row.append(button('হয়ে গেছে, শুরু করি', 'main', () => save({open: true})));
+  if (mcp) two.append(mine); else two.hidden = true;
+  list.append(one, two);
+  box.append(el('h2', '', 'শুধু প্রথমবার, দুটো ছোট কাজ'), list, line, row);
+}
+
+/* ---------- Answers: looked up in Gmail whenever the page opens ---------- */
+let looked = 0;
+async function answers() {
+  const lead = new Map(Object.entries(S.thread).filter(([id, t]) => t && S.sent[id]).map(([id, t]) => [t, id]));
+  if (!mcp || !lead.size || Date.now() - looked < 3e5) return;
+  looked = Date.now();
+  try {
+    const hits = new Map(), news = {};
+    for (const query of [`-from:me newer_than:90d {${SUBJECTS.map(x => `subject:"${x}"`).join(' ')}}`, 'from:mailer-daemon newer_than:30d']) for (let page = 0, token; page < 6 && (!page || token); page++) {
+      const r = await find(query, {pageSize: 50, view: 'THREAD_VIEW_METADATA_ONLY', ...(token ? {pageToken: token} : {})});
+      for (const t of r.threads || []) if (lead.has(t.id)) hits.set(t.id, t.messageCount || t.messages?.length || 0);
+      token = r.nextPageToken;
+    }
+    for (const [t, n] of hits) {
+      const id = lead.get(t);
+      if (S.replies[id]?.n === n) continue; // nothing new since the last look
+      const theirs = ((await gmail('get_thread', {threadId: t, messageFormat: 'PLAIN_TEXT'})).messages || []).filter(m => !String(m.sender).toLowerCase().includes(S.me.email.toLowerCase())), last = theirs.at(-1);
+      if (!last || BW.AUTO.test(String(last.subject).replace(/^re:\s*/i, ''))) continue;
+      const failed = /mailer-daemon|postmaster/i.test(last.sender), text = failed ? '' : BW.newText(last.plaintextBody || last.snippet || '');
+      news[id] = {at: today(), kind: failed ? 'bounced' : BW.understand(text), text: text.slice(0, 700), n};
+    }
+    if (Object.keys(news).length) save({replies: news});
+  } catch (e) { looked = 0; if (HOPELESS.has(e?.code)) { runs = reason(e); bar(); } }
+}
+
+function showDemo(l) {
+  const box = $('#show'), f = el('iframe');
+  f.title = 'ডেমো'; f.src = 'demo.html#' + l.sample;
+  box.querySelector('b').textContent = l.name;
+  box.querySelector('iframe')?.remove();
+  box.append(f); box.hidden = false; box.querySelector('button').focus();
+}
+const closeDemo = () => { $('#show').hidden = true; $('#show iframe')?.remove(); };
+$('#show button').onclick = closeDemo;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
+$('#more').onclick = () => { shown += 30; draw(); };
+for (const id of ['#q', '#state', '#offer']) $(id).addEventListener('input', () => { shown = 30; draw(); });
+
+async function start() {
+  const cap = window.claude?.use ? window.claude : {use: async () => null};
+  db = await cap.use('db');
+  /* Only the owner can read the leads. Everyone else gets this line, whatever link they have. */
+  const read = async id => (await db.doc('leads/' + id).get()).data(), closed = () => { $('#note').textContent = 'এই তালিকা শুধু মালিক দেখতে পায়। নিজের Claude অ্যাকাউন্টে ঢুকে পেজটা খোলো।'; };
+  if (!db) return closed();
+  try {
+    const index = await read('index'), parts = [];
+    if (!index) return closed();
+    while (parts.length < index.parts) parts.push(...await Promise.all(Array.from({length: Math.min(4, index.parts - parts.length)}, (_, i) => read('p' + String(parts.length + i + 1).padStart(2, '0')))));
+    leads = parts.flatMap(p => p.list.map(l => ({...l})));
+  } catch (e) { $('#note').textContent = 'লিড আনা গেল না। ইন্টারনেট দেখে পেজটা আবার খোলো।'; return; }
+  leads.forEach((l, i) => { l.no = i; l.proof = l.signs.map(s => PROOF[s.id](l, s)).join('; '); l.need = NEED[l.offer](l); l.find = [l.name, l.city, l.state, l.country, WORK[l.type], l.type, l.offer, l.email, l.phone, l.proof].join(' ').toLowerCase(); l.sound = sound(l.name); });
+  const count = f => Object.entries(leads.reduce((c, l) => { c[f(l)] = (c[f(l)] || 0) + 1; return c; }, {})).sort((a, b) => b[1] - a[1]);
+  for (const [sel, f] of [['#state', l => l.country === 'IN' ? l.state : 'বিদেশ'], ['#offer', l => l.offer]]) for (const [v, n] of count(f)) { const o = el('option', '', `${v} (${bn(n)})`); o.value = v; $(sel).append(o); }
+  draw();
+  cap.use('downloads').then(d => { if (!d) return; $('#save').hidden = false; $('#save').onclick = () => { const cell = v => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`, rows = [['নাম', 'কাজ', 'শহর', 'রাজ্য', 'দেশ', 'ফোন', 'ইমেল', 'ওয়েবসাইট', 'দরকার', 'ওদের সাইটে', 'অফার', 'দাম', 'অবস্থা', 'বিষয়', 'মেসেজ'], ...chosen().map(l => [l.name, WORK[l.type], l.city, l.state, l.country, l.phone, l.email, l.site, l.need, l.proof, l.offer, l.price, KIND[stand(l)], l.subject, l.message])]; d.save({filename: 'blackwatch-leads.csv', data: '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')}).catch(() => {}); }; });
+  const late = setTimeout(() => { $('#note').textContent = 'কাকে মেসেজ গেছে, সেটা এখনো আনা যায়নি।'; }, 10000);
+  cap.use('mcp').then(m => { mcp = m; $('#setup').replaceChildren(); draw(); answers(); });
+  db.doc('state/now').onSnapshot(snap => { if (!snap.metadata.fromCache) clearTimeout(late); if (snap.exists) { stored = snap.data(); known = true; settle(); } if (!running) draw(); answers(); }, () => clearTimeout(late));
+  addEventListener('visibilitychange', () => { if (!document.hidden) answers(); });
+}
+start();
+}
+</script>
+</body>
+</html>
